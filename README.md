@@ -1,6 +1,8 @@
 # CBotN1 Smooth Constant-Area 4020 Part-Cooling System (V3)
 
-A **3D-printable, zero-support, CFD- & FEM-verified** dual-opposed part-cooling system for the **CBotN1** printer, powered by a single **4020 24 V radial blower** (`~3.67 CFM`, `115 Pa` static pressure).
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+An **open-source (MIT License), 3D-printable, zero-support, CFD- & FEM-verified** dual-opposed part-cooling system for the **CBotN1** printer, powered by a single **4020 24 V radial blower** (`~3.67 CFM`, `115 Pa` static pressure).
 
 **V3** replaces V2's bulky manifold + sharp `90°` side chutes + protruding vanes with **twin sleek, constant-cross-section swept pipes (`8.6 mm` tall — 23% slimmer & 15% lighter)** that curve smoothly `90°` in `XY` directly at the nozzle tip and accelerate cleanly through a downward-tapered `1.17 : 1` Coandă exit — delivering **`+46%` more volumetric airflow** (`523k vs. 358k mm³/s`) and **`+45%` higher nozzle-approach airspeed** (`5.96 vs. 4.11 m/s`) than V2.1, with **zero internal vanes** and **zero protruding edges**.
 
@@ -68,6 +70,7 @@ Simulated in **FieldCraft** on **`54,845` quadratic `tet10` elements (`96,302` n
 
 ```text
 CBotN1/
+├── LICENSE                                          # MIT Open-Source License
 ├── README.md                                        # Project overview, V2→V3 comparison & simulation gallery
 ├── Toolhead redesign.sc                             # Master parametric SolidCraft CAD (V1/V2 preserved suppressed; V3 active)
 ├── docs/                                            # SEPM Engineering Documentation Suite
@@ -119,3 +122,9 @@ CBotN1/
 - **[02 — System Design Document (SDD)](docs/02_SDD_System_Design.md):** V3 constant-area `G1`-tangent swept pipe architecture, downward Coandă exit geometry, and SolidCraft feature tree.
 - **[03 — Verification & Validation Report (VVP)](docs/03_VVP_Verification_and_Validation.md):** Complete V2.0 vs. V2.1 vs. V3 CFD & FEM benchmark tables, probe data, and physical validation protocol.
 - **[04 — Project Management Plan & Build Guide (PMP)](docs/04_PMP_Project_Log_and_Build_Guide.md):** V1→V2→V3 change log, risk register, BOM, and slicing/assembly instructions.
+
+---
+
+## License
+
+This project — including all parametric CAD models, print exports (`.stl`, `.3mf`, `.step`), simulation documentation, and renders — is **open source** and released under the **[MIT License](LICENSE)**. You are free to use, print, modify, and redistribute it with attribution.
