@@ -1,0 +1,16 @@
+# SolidCraft & FieldCraft temporary/lock/backup files
+*.lock
+.~*
+*.bak
+
+# Large binary FieldCraft simulation archives (>100 MB GitHub limit)
+# Keep local copies in simulations/ or attach to a GitHub Release / track with Git LFS
+*.fieldcraft
+
+# Local knowledge graph cache
+graphify-out/
+
+# OS metadata
+Thumbs.db
+desktop.ini
+.DS_Store
