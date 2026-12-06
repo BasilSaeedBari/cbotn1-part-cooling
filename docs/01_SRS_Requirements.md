@@ -1,7 +1,7 @@
 # 01 — System Requirements Specification (SRS)
 
-**Project:** CBotN1 Balanced Dual-Opposed 4020 Part-Cooling System (`Cooling_Duct_V2`)  
-**Document ID:** `CBOTN1-SRS-002` | **Revision:** `2.0 (Baseline Verified)`  
+**Project:** CBotN1 Balanced Dual-Opposed 4020 Part-Cooling System (`Cooling_Duct_V3_2`)  
+**Document ID:** `CBOTN1-SRS-003` | **Revision:** `3.2 (Laminar 11° Taper & Multi-Segment Downward Bend)`  
 **Coordinate System:** Origin `(0, 0, 0)` = Brass Nozzle Tip | `+X` = Blower Side | `+Y` = Rear | `+Z` = Up | Units: `mm`, `°`, `g`
 
 ---
@@ -61,6 +61,8 @@ This specification defines the aerodynamic, geometric, mechanical, thermal, DfAM
 - **`REQ-AERO-03` (Nozzle Tangent Aiming):** Both dual-opposed exits (Front `-Y`, Rear `+Y`) shall include a straight final throat (`6–10 mm` long) whose centerline and inner wall tangents converge at **`(0, 0, -1.0 to -1.5 mm)`** (`22°–28°` downward pitch) while keeping the upper jet core below the bare heater block (`Z < 5.0 mm` at `|Y| = 10.0 mm`).
 - **`REQ-AERO-04` (Front/Rear Flow Balance):** An internal splitter septum shall compensate for the blower's `-Y` offset so 3D CFD confirms a **`50% / 50% (±5%)`** mass-flow split between Front and Rear exits.
 - **`REQ-AERO-05` (Slot Velocity Uniformity):** Exit velocity across each nozzle slot shall avoid starved corners (`< ±10%` variation across the core slot width).
+- **`REQ-AERO-06` (Laminar `≤ 11°` Convergence / `2.6×` Taper Rule):** Whenever narrowing one duct dimension to accelerate flow, the total included convergence angle shall not exceed **`11°`** (`5.5°` per wall) — equivalently, halving a dimension requires a transition run of **no less than `2.6×` the starting dimension** (`run ≥ 5.2 × Δdim`, see [11° Taper Rule](../images/reference/aero_rule_11deg_taper.jpg)). Abrupt step contractions and sudden outward flares (`> 11°`) are prohibited to prevent boundary-layer separation.
+- **`REQ-AERO-07` (Curved Multi-Segment Downward Angle Change & Zero Heater-Block Spill):** Final downward aiming toward `(0, 0, -1.0 mm)` shall turn **both** the inner roof and inner floor smoothly via a multi-segment or curved downward bend (`0° → 14° → 28°`, see [Curved Angle Change](../images/reference/aero_rule_curved_angle_change.png)) rather than ramping only the roof, keeping the entire jet strictly below `Z = 5.0 mm` at the bare heater-block edge (`|Y| = 10.0 mm`, side-wall airspeed `< 0.5 m/s`) so zero cooling air hits the heater block.
 
 ### 3.2 Mechanical & Structural Requirements (`REQ-MECH`)
 - **`REQ-MECH-01` (Single Watertight Solid):** The entire duct shall be modeled as **one closed B-rep solid** with `0` interferences against `Top_Carriage_Mount`, `Blower_4020_Parametric`, and all 9 `Ghost_*` keep-outs.
