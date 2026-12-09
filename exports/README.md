@@ -1,0 +1,31 @@
+# CBotN1 Part-Cooling Exports Index
+
+Every design revision is stored in its own versioned folder containing print-ready meshes (`.stl`, `.3mf`) and neutral CAD solids (`.step`).
+
+> **SEPM Pre-CFD Printability Gate:** Starting with **V5**, all printable `.stl`, `.3mf`, and `.step` files are exported into `exports/<version>/` **before** running CFD or FEM so printability, bed contact, wall thickness, and support requirements can be checked in a slicer first.
+
+---
+
+## Version Directory Map
+
+| Folder | Revision | Orientation / Architecture | CFD / FEM Status | Key Files |
+|---|---|---|---|---|
+| **[`v6_2/`](v6_2/)** *(Active — Zero-Support + `≤ 11°` Edition)* | **V6.2** | **`-9.5°` Nose-Down Zero-Support + Strictly `≤ 11°` Convergence Edition:** 2-piece flat-print bolted mount (`Z_max = 34.37 ≤ 36.5 mm`) + flat-bottom (`Z = 2.95 mm`) `45°`-gabled duct (`9.73°–10.45° ≤ 11°` on every segment, `0°` flare, `KO-10a/b/c`, `KO-12`, & `REQ-DFAM-01` compliant!) | **CFD & `240 °C` Brass/Al CHT Verified** (`≤ 2.80 CFM`, `49.92/50.08%`, `12.38 m/s`, `23.4 W` bare, tips `20–25 °C`; FEM pending) | `Cooling_Duct_V6_2.stl/.step`, `Mount_CarriageBracket_V6_2.stl/.step`, `Mount_BlowerDeck_V6_2.stl/.step`, `CBotN1_All_Printable_Parts_V6_2.3mf`, `CBotN1_Printable_Assembly_V6_2.step`, `Cooling_Duct_V6_2_CFD_Scene.step` |
+| **[`v6_1/`](v6_1/)** *(Superseded by `≤ 11°` Rule)* | **V6.1** | `-12°` Nose-Down V6-A Zero-Support DfAM (*superseded by V6.2 `≤ 11°` per-segment convergence*) | Superseded before CFD | `Cooling_Duct_V6_1.stl/.step`, `Mount_CarriageBracket_V6_1.stl/.step`, `Mount_BlowerDeck_V6_1.stl/.step`, `CBotN1_All_Printable_Parts_V6_1.3mf` |
+| **[`v6_a/`](v6_a/)** *(Draft — Needed Supports)* | **V6-A** | Low-slung `-12°` nose-down tilted 4020 (*superseded by zero-support `v6_1/`*) | Superseded before CFD | `Cooling_Duct_V6A.stl/.step`, `Top_Carriage_Mount_V6A.stl/.step`, `Blower_4020_V6A.stl/.step`, `CBotN1_All_Printable_Parts_V6A.3mf` |
+| **[`v6_b/`](v6_b/)** *(Current Candidate B)* | **V6-B** | `0°` flat-horizontal high-clearance 4020 (`KO-10a/b/c` & `KO-12` compliant, `13 mm` bed clearance, orthogonal mount) | **Pre-CFD Visual & Slicer Gate** (`valid: true`, `0` interferences) | `Cooling_Duct_V6B.stl/.step`, `Top_Carriage_Mount_V6B.stl/.step`, `Blower_4020_V6B.stl/.step`, `CBotN1_All_Printable_Parts_V6B.3mf`, `Cooling_Duct_V6B_CFD_Scene.step` |
+| **[`v5/`](v5/)** *(Superseded by `KO-10c`)* | **V5** | Sideways `90°`-rotated 4020 (`-X` straight-in outlet) — *failed `KO-10c` (`Z > 36.5` past `X = 43.4`)* | Superseded before CFD | `Cooling_Duct_V5.stl/.step`, `Top_Carriage_Mount_V5.stl/.step`, `Blower_4020_V5.stl/.step`, `CBotN1_All_Printable_Parts_V5.3mf` |
+| *`v4` (CAD-only)* | **V4** | Raised vertical 4020 (`+12 mm`) — *superseded by `KO-10`/`KO-11` before export* | Not simulated (suppressed in `Toolhead redesign.sc`) | Non-destructively preserved in master CAD |
+| **[`v3_2/`](v3_2/)** *(Verified Baseline)* | **V3.2** | Vertical 4020, `7.5 mm` pipes, `9.35° < 11°` taper, `0°→14°→28°` curved bend | **CFD & FEM Verified** (legacy `3.67 CFM` curve) | `Cooling_Duct_V3_2.stl/.step`, `Top_Carriage_Mount.stl/.step`, `Blower_4020_Parametric.stl/.step`, `CBotN1_All_Printable_Parts_V3_2.3mf`, `Cooling_Duct_V3_2_CFD_Scene.step` |
+| **[`v3_1/`](v3_1/)** *(Archived)* | **V3.1** | Vertical 4020, `8.6 mm` roof-ramp pipes | CFD & FEM Verified | `Cooling_Duct_V3.stl/.step`, `CBotN1_All_Printable_Parts_V3.3mf` |
+| **[`v2/`](v2/)** *(Archived)* | **V2.0 / V2.1** | Vertical 4020, converging elbow (`11.2 mm` box chute) | CFD & FEM Verified | `Cooling_Duct_V2.stl/.step`, `CBotN1_All_Printable_Parts_V2.3mf` |
+| **[`v1/`](v1/)** *(Archived)* | **V1** | Vertical 4020, initial flat-plenum baseline | Archived | `Cooling_Duct.stl/.step`, `CBotN1_All_Printable_Parts.3mf` |
+| **[`shared/`](shared/)** | **Shared** | Cross-version carriage/collar test gauge | Verified | `Fit_Check_Coupon.stl/.step` |
+
+---
+
+## V5 Slicer Printability Check Notes (`exports/v5/`)
+
+- **`Top_Carriage_Mount_V5.stl`** (`15.46 g` PETG): Already laid flat on its `-Y = -10.6 mm` print face (`2,212 mm²` bed contact) — **100% support-free** (`0` external overhangs; only small `3.5 mm` bolt holes and `5.7 mm` hex nut-pocket ceilings).
+- **`Cooling_Duct_V5.stl`** (`9.46 g` PETG): Exported upright (`+Z` up) for inspection in your slicer. Check bed contact between the twin horn bottoms (`Z = 2.99 mm`) and the collar base (`Z = 5.10 mm`) as well as the `+X` collar face (`X = 56.5 mm` vs. `V5_EarLockBoss` at `X = 57.75 mm`) before approving CFD — we can add a flat print foot or chamfer any overhang if needed.
+- **`CBotN1_All_Printable_Parts_V5.3mf`**: Combined plate containing `Top_Carriage_Mount_V5` (flat on print face) + `Cooling_Duct_V5`.
