@@ -18,7 +18,7 @@ A low-static-pressure **4020 24 V radial blower** (`115 Pa` stall, `391.8 mm²` 
 
 | Laminar `≤ 11°` Taper / `2.6×` Run Rule | Multi-Segment Curved Angle-Change Deflector | V3.2 Cutaway Implementation (`X = 0`) |
 |---|---|---|
-| ![11-Degree Convergence Rule](../images/reference/aero_rule_11deg_taper.jpg) | ![Curved Angle Change Deflector](../images/reference/aero_rule_curved_angle_change.png) | ![V3.2 CAD Cutaway X=0](../images/simulations/v32_cad_section_x0.png) |
+| ![11-Degree Convergence Rule](../images/reference/aero_rules/aero_rule_11deg_taper.jpg) | ![Curved Angle Change Deflector](../images/reference/aero_rules/aero_rule_curved_angle_change.png) | ![V3.2 CAD Cutaway X=0](../images/simulations/v3_2/v32_cad_section_x0.png) |
 
 ---
 

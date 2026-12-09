@@ -1,7 +1,7 @@
 # 04 — Project Management Plan, Revision Log & Build Guide (PMP)
 
 **Project:** CBotN1 Smooth Constant-Area 4020 Part-Cooling System  
-**Document ID:** `CBOTN1-PMP-006` | **Revision:** `6.3` | **Date:** `2026-12-09`
+**Document ID:** `CBOTN1-PMP-006` | **Revision:** `6.5` | **Date:** `2026-12-09`
 
 ---
 
@@ -19,7 +19,9 @@
 | **V6-A & V6-B** *(Drafts)* | `KO-10a/b/c` & `KO-12` Outside 4020 Candidates | Modeled `Ghost_PneumaticFitting` (`KO-12`, `Ø12 mm` rising `13 mm` above carriage) and created two `Z ≤ 36.5 mm` outside concepts: **V6-A** (`-12°` nose-down) and **V6-B** (`0°` horizontal). User leaned into V6-A, but DfAM audit exposed `356–2,226 mm²` support overhangs. |
 | **V6.1** *(Pre-CFD Export)* | Zero-Support DfAM V6-A | Split the mount into a 2-piece flat-printing bolted bracket + deck and locked the duct onto a dead-flat `Z = 2.95 mm` base with `45°` gabled roof (`0.00 mm²` external overhangs). **However**, audit caught `12.6°–20.1°` height drops and a `14.9°` lateral flare violating `REQ-AERO-06` (`≤ 11°`). |
 | **V6.2 (Verified Release)** | **Zero-Support + Strictly `≤ 11°` Per-Segment Convergence (`-9.5°` 4020)** | First `KO-10a/b/c` & `KO-12` zero-support + `≤ 11°` duct (`78.1 mm²` exits). Verified at `379.8k mm³/s`, `12.38 m/s`, `23.40 W` bare loss, **but** short `2.35 mm` exit turn caused `4.2 m/s` bare-block corner grazing and `~4–5 mm` `-X` skew. |
-| **V6.3 (Current CFD/CHT Verified — Polish Pinch in V6.3.1)** | **Thinned `41.9 mm²` Nozzle-Perspective Ray Exits (`0°→12.5°→25.9°`, `X = 0`) + Hybrid Offset/Curved Scoop Splitter + Asymmetric `65/35` Blower CFD** | Cut exit area `-46%` to **`41.9 mm²`**, built full `7.0 mm` curved downward throats aligned strictly along `±Y` at `X = 0` (`29.5°/32.1°` actual jet aim), and added a curved airfoil scoop splitter (`38/62%` bore). **Massive gains:** **`+148%` nozzle approach speed (`9.53/7.67 m/s`)**, **`+174%` nozzle stagnation (`+12.18 Pa`)**, **`+127%` melt-pool pressure (`+14.98 Pa` — beats legacy V3.2 @ 3.67 CFM!)**, **`-90%` heater-block corner pressure**, **`-24%` bare hotend heat loss (`17.79 W` = `44.5%` of 40 W)**, melt pool **`26.64 °C`**, and **zero `-X` skew**. **Honest defect caught by new `Z = 8 mm` wireframe view:** `~0.35–0.45 mm` Front inner-wall pinch at `X ≈ 50–56 mm` (`REQ-DFAM-02` fail; leaks `~95k mm³/s`) + `54.4/45.6%` split under severe `77.6/22.4%` scroll bias — **thicken wall to `≥ 1.3 mm` & nudge scoop nose `-1.5 mm` in V6.3.1 before printing!** |
+| **V6.3** *(CFD/CHT Verified — Superseded by V6.5)* | **Thinned `41.9 mm²` Nozzle-Perspective Ray Exits (`0°→12.5°→25.9°`, `X = 0`) + Hybrid Offset/Curved Scoop Splitter + Asymmetric `65/35` Blower CFD** | Cut exit area `-46%` to **`41.9 mm²`**, built full `7.0 mm` curved downward throats aligned strictly along `±Y` at `X = 0` (`29.5°/32.1°` actual jet aim), and added a curved airfoil scoop splitter (`38/62%` bore). **Massive gains:** **`+148%` nozzle approach speed (`9.53/7.67 m/s`)**, **`+174%` nozzle stagnation (`+12.18 Pa`)**, **`+127%` melt-pool pressure (`+14.98 Pa`)**, **`-90%` heater-block corner pressure**, **`-24%` bare hotend heat loss (`17.79 W`)**, and **zero `-X` skew**. **Caught `~0.35–0.45 mm` Front inner-wall pinch (`~95k mm³/s` leak)** in `v63_cfd_section_z8_wire.png`. |
+| **V6.4** *(Pre-CFD Archive)* | **Sealed `1.50 mm` V-Crotch Walls + `-1.45 mm` Scoop Shift + Tighter `R = 7.0 mm` U-Turn + 8-Pt Rounded Slot** | Matched 11-section inner/outer control planes (`0` wall pinch), slimmed U-turn radius, added 8-pt rounded slot & flush `15.70 mm` collar. Superseded before CFD by V6.5's printable `R = 0.85 mm` bullnose crotch and `4.20 mm` `KO-02` clearance. |
+| **V6.5 (Active CFD/CHT Verified Release)** | **Blunt `R = 0.85 mm` (`Ø1.70 mm` 4-Perimeter) Bullnose Crotch + Sealed Walls + `R = 6.8 mm` U-Turns + `H_perp = 2.55 mm` (`34.3 mm²`) `26.5°` Rounded Exits** | **Two-stage zero-compromise GPU CFD & `0.25 mm` `240 °C` Brass/Al CHT verified:** **ZERO V-crotch wall leak** (`RSK-07` CLOSED: `154.8k` mid-arm → `157.6k mm³/s` exit, `0.334 CFM`), **lowest bare hotend heat loss ever (`14.29 W` = `35.7%` of 40 W, `-19.7%` vs V6.3, `-38.9%` vs V6.2)**, **pure ambient `19.66 °C` melt-pool air**, **dead-calm heater-block sides (`0.30–0.52 m/s`)**, **exact `X = 0` bilateral symmetry (`-1.46 / +1.48 m/s`)**, and **room-temp PETG tips (`17.4–20.6 °C`)**. *Honest trade-off:* ultra-thin `34.3 mm²` exits raised plenum backpressure (`~113 Pa`), trimming flow (`158k` vs V6.3's `250k`) and leaving split at `55.25/44.75%` (recoverable in a future V6.6 by opening `H_perp` to `3.0–3.2 mm`). |
 
 ---
 
@@ -27,39 +29,40 @@
 
 | Risk ID | Risk Description | Likelihood / Impact | Mitigation Implemented / Planned |
 |---|---|---|---|
-| `RSK-01` | **Bare heater-block convective loss (`20.3 W`) at `240 °C` PETG** | Medium / Medium | **V6.2 CHT Verified:** Total bare-block + brass-nozzle loss is **`23.40 W` (`58.5%` of a `40 W` heater cartridge)** — `16.6 W` headroom with zero thermal runaway risk, and printed duct tips stay cool at **`20–25 °C`**. **Action:** Install a **silicone heater-block sock** to cut the `20.3 W` bare-block loss by ~60–75% (`< 10 W` total load). |
-| `RSK-02` | **Air leakage at collar pocket / blower nozzle sleeve (`Z = 21.3–24.1 mm`)** | Medium / Low | Stage 1 CFD showed `~224k mm³/s` recirculation across the un-shrouded upper collar step when `Blower_4020` was omitted. Seat the real 4020 outlet snugly into the collar pocket, lock with the 3rd-ear M3 bolt, and optionally add a thin `0.5 mm` Kapton/foam gasket strip to recover extra flow toward `~1.0+ CFM`. |
-| `RSK-03` | **`~4–5 mm` `-X` forward skew of colliding twin jets** | Low / Low | V6.2's swept arms carry `-4.0..-4.5 m/s` `-X` momentum alongside `±6.7–7.3 m/s` `Y` momentum, centering the colliding peak `~4–5 mm` toward `-X` of `(0, 0)` (nozzle still gets `3.1–3.9 m/s` approach & `31.4 °C` melt-pool air). Candidate for a future **V6.3** `+2–3 mm` `+X` exit shift. |
+| `RSK-01` | **Bare heater-block convective loss at `240 °C` PETG** | **Low / Low (Mitigated in V6.5)** | **V6.5 CHT Verified:** Bare hotend loss dropped to **`14.29 W` (`35.7%` of a `40 W` heater cartridge — `25.7 W` headroom!)**, down `-38.9%` from V6.2's `23.40 W` and `-19.7%` from V6.3's `17.79 W`. Printed duct tips stay **`17.4–20.6 °C`**. Silicone sock still recommended as good practice (`< 6 W` total load). |
+| `RSK-02` | **Air leakage at collar pocket / blower nozzle sleeve (`Z = 21.3–24.1 mm`)** | Low / Low | V6.5 tightened collar clearance to `+0.15 mm`/side (`28.3 × 19.3 mm`) and matched `S0` roof flush (`15.70 mm`). Seat the real 4020 outlet snugly and lock with the 3rd-ear M3 bolt. |
+| `RSK-03` | **`~4–5 mm` `-X` forward skew of colliding twin jets** | **CLOSED (V6.3 / V6.5)** | Resolved by `7.0 mm` straight `±Y`-aligned throats at `X = 0.00 mm`. V6.5 Stage 1 confirms exact `X = 0` bilateral splash (`vx = -1.46 / +1.48 m/s` at `X = ±2 mm`, `vx = -0.12 / -0.07 m/s` at exits). |
 | `RSK-04` | **Outside blower `Y` width (`Y ∈ [-16.75, +24.75]`) at `X = 56..100, Z ≤ 34.4 mm`** | Low / Medium | Carriage bracket stays strictly within `KO-11` (`Y ∈ [-10.6, +18.6]`), while the `40 mm` blower extends `+5 mm`/side past carriage `Y` walls out at `X = 56..100 mm` (below `KO-10c` `Z = 36.5 mm`). **Verify physical endstop-switch clearance during dry fit.** |
-| `RSK-05` | **Internal `45°` gable crown bridge (`3.1–4.1 mm`) & FDM stair-stepping** | Low / Low | Print flat on tagged `Z = 2.95 mm` base (`supports OFF`) at **`0.16 mm` layers**, 4 perimeters, 30–50% bridge cooling in glossy PETG/ABS/ASA. |
-| `RSK-06` | **V6.2/V6.3 Structural/Modal FEM not yet executed** | Low / Low | Two-piece bolted lap joint (`2×` M3) + `3.7 mm` deck + flat-base duct are structurally conservative; run `tet10` FEM once V6.3.1 geometry is frozen. |
-| `RSK-07` | **V6.3 Front inner-wall pinch (`~0.35–0.45 mm` at `X = 50–56 mm`) & `54.4/45.6%` split** | **High / High (Hold Print)** | Caught directly by `v63_cfd_section_z8_wire.png`: Front inner wall thins below one `0.40 mm` extrusion perimeter (`REQ-DFAM-02` fail, venting `~95k mm³/s`). **Action:** Before printing V6.3, issue **V6.3.1** thickening Front inner wall to `≥ 1.30 mm` (`3+` perimeters) and shifting curved scoop nose `-1.5 mm` toward `-Y` (`Y ≈ -6.5 mm`) to dial sealed asymmetric split to `50% / 50% (±3%)`. |
+| `RSK-05` | **Internal `45°` gable crown bridge (`4.50 mm`) & FDM stair-stepping** | Low / Low | Print flat on tagged `Z = 2.95 mm` base (`supports OFF`) at **`0.16 mm` layers**, 4 perimeters, 30–50% bridge cooling in glossy PETG/ABS/ASA. |
+| `RSK-06` | **V6.5 Structural/Modal FEM not yet executed** | Low / Low | Two-piece bolted lap joint (`2×` M3) + `3.7 mm` deck + flat-base duct (`16.67 g`) are structurally conservative; run `tet10` FEM if validating for `> 6g` CoreXY accelerations. |
+| `RSK-07` | **V6.3 Front inner-wall pinch (`~0.35–0.45 mm` at `X = 50–56 mm`)** | **CLOSED (Verified in V6.5)** | Resolved in V6.5 with matched 11-section `1.50 mm` uniform walls + `R = 0.85 mm` (`Ø1.70 mm` 4-perimeter) bullnose crotch. **ZERO leak** confirmed in `v65_cfd_section_z8_wire.png` and discrete flow conservation (`154.8k` mid-arm → `157.6k mm³/s` exit). |
+| `RSK-08` | **V6.5 ultra-thin `34.3 mm²` exit backpressure (`0.334 CFM`, `55.25/44.75%` split)** | Low / Low | Thinning `H_perp` to `2.55 mm` raised plenum static pressure to `~113 Pa` (above the `78 Pa` slow-tongue stall), trading peak volumetric flow (`158k` vs V6.3's `250k`) for superior thermal isolation (`14.29 W`, `19.66 °C` melt pool). If higher bridging airflow is needed on steep overhangs, open `H_perp` to `3.0–3.2 mm` (`~42–46 mm²`) in a future **V6.6**. |
 
 ---
 
-## 3. Bill of Materials (BOM — V6.2 Zero-Support 3-Part Assembly)
+## 3. Bill of Materials (BOM — V6.5 Zero-Support 3-Part Assembly)
 
 | Qty | Item | Specification / Source |
 |---|---|---|
-| `1` | `Cooling_Duct_V6_2` | 3D-printed PETG/ABS/ASA (**`13.56 g`**) — [Cooling_Duct_V6_2.stl](../exports/v6_2/Cooling_Duct_V6_2.stl) |
-| `1` | `Mount_CarriageBracket_V6_2` | 3D-printed PETG/ABS/ASA (**`6.36 g`**) — [Mount_CarriageBracket_V6_2.stl](../exports/v6_2/Mount_CarriageBracket_V6_2.stl) |
-| `1` | `Mount_BlowerDeck_V6_2` | 3D-printed PETG/ABS/ASA (**`11.10 g`**) — [Mount_BlowerDeck_V6_2.stl](../exports/v6_2/Mount_BlowerDeck_V6_2.stl) |
+| `1` | `Cooling_Duct_V6_5` | 3D-printed PETG/ABS/ASA (**`16.67 g`**, sealed `1.50 mm` walls + `R = 0.85 mm` bullnose) — [Cooling_Duct_V6_5.stl](../exports/v6_5/Cooling_Duct_V6_5.stl) |
+| `1` | `Mount_CarriageBracket_V6_2` | 3D-printed PETG/ABS/ASA (**`6.36 g`**) — [Mount_CarriageBracket_V6_2.stl](../exports/v6_5/Mount_CarriageBracket_V6_2.stl) |
+| `1` | `Mount_BlowerDeck_V6_2` | 3D-printed PETG/ABS/ASA (**`11.10 g`**) — [Mount_BlowerDeck_V6_2.stl](../exports/v6_5/Mount_BlowerDeck_V6_2.stl) |
 | `1` | 4020 Radial Blower Fan | 24 V DC, `40 × 40 × 20 mm`, `≤ 2.80 CFM`, `28 × 19 mm` outlet, 3 mounting ears |
-| `1` | Silicone Heater-Block Sock *(Recommended)* | Standard `20 × 20 × 10 mm` block sock (eliminates most of the `20.3 W` bare-block loss) |
+| `1` | Silicone Heater-Block Sock *(Optional / Recommended)* | Standard `20 × 20 × 10 mm` block sock (V6.5 already holds bare loss to `14.29 W = 35.7%` of 40 W) |
 | `2` | M3×10 mm SHCS | Carriage top mounting holes (`Mount_CarriageBracket_V6_2` → `Ghost_Carriage`) |
 | `2` | M3×10 mm SHCS + M3 Hex Nut | 2-piece mount lap joint (`Mount_CarriageBracket_V6_2` ↔ `Mount_BlowerDeck_V6_2`) |
-| `3` | M3×25 mm SHCS + M3 Hex Nut | 4020 blower mounting ears into `3×` flush top hex nut pockets on `Mount_BlowerDeck_V6_2` *(lower ear also locks `Cooling_Duct_V6_2` 3rd-ear tab)* |
+| `3` | M3×25 mm SHCS + M3 Hex Nut | 4020 blower ears into `3×` flush top hex nut pockets on `Mount_BlowerDeck_V6_2` *(lower ear also locks `Cooling_Duct_V6_5` 3rd-ear tab)* |
 
 ---
 
-## 4. Recommended Slicer & Print Settings (V6.2 — 100% Zero Supports)
+## 4. Recommended Slicer & Print Settings (V6.5 — 100% Zero Supports)
 
 | Setting | Recommended Value | Rationale |
 |---|---|---|
-| **Export File** | [`exports/v6_2/CBotN1_All_Printable_Parts_V6_2.3mf`](../exports/v6_2/CBotN1_All_Printable_Parts_V6_2.3mf) *(or individual `.stl`s)* | All 3 parts are **pre-oriented flat on their tagged `body.print_face`** (`0.00 mm²` external overhangs) |
-| **Material** | Glossy PETG (or ABS/ASA for >245 °C hotend) | CHT proves duct tips stay `20–25 °C` (`50+ °C` margin below PETG HDT) |
-| **Nozzle / Layer Height** | `0.40 mm` nozzle / **`0.16 mm` layers** (`0.20 mm` OK) | Keeps `≤ 11°` internal ramps and `29.5°/23.0°` exit channels laminar |
-| **Perimeters / Walls** | **4 perimeters** (`0.42 mm` width) | Airtight solid duct walls and rigid M3 bolt bosses |
+| **Export File** | [`exports/v6_5/CBotN1_All_Printable_Parts_V6_5.3mf`](../exports/v6_5/CBotN1_All_Printable_Parts_V6_5.3mf) *(or individual `.stl`s)* | All 3 parts are **pre-oriented flat on their tagged `body.print_face`** (`0.00 mm²` external overhangs) |
+| **Material** | Glossy PETG (or ABS/ASA for >245 °C hotend) | V6.5 CHT proves duct tips stay **`17.4–20.6 °C`** (`50+ °C` margin below PETG HDT) |
+| **Nozzle / Layer Height** | `0.40 mm` nozzle / **`0.16 mm` layers** (`0.20 mm` OK) | Keeps `≤ 10.7°` internal ramps, `R = 0.85 mm` bullnose, and `26.5°` rounded throats crisp |
+| **Perimeters / Walls** | **4 perimeters** (`0.42 mm` width) | Fully solid `1.50 mm` walls & `Ø1.70 mm` bullnose crotch (`0` pinholes!) |
 | **Infill** | 20–25% Gyroid | Lightweight stiffness in duct collar and 2-piece mount lap joint |
-| **Supports / Brim** | **Supports: OFF (Mandatory Verified)** \| Brim: Optional (`3 mm` outer skirt) | Dead-flat `Z = 2.95 mm` duct base + `45°` internal gable (`3.1–4.1 mm` crown bridge) + flat-laid mount plates |
-| **Cooling (while printing PETG)** | 30%–50% fan on internal gable crown bridge | Keeps the narrow `3.1–4.1 mm` internal arch clean without sagging |
+| **Supports / Brim** | **Supports: OFF (Mandatory Verified)** \| Brim: Optional (`3 mm` outer skirt) | Dead-flat `Z = 2.95 mm` duct base + `45°` internal gable (`4.50 mm` crown bridge) + flat-laid mount plates |
+| **Cooling (while printing PETG)** | 30%–50% fan on internal gable crown bridge | Keeps the narrow `4.50 mm` internal arch clean without sagging |

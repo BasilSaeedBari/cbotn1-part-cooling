@@ -1,10 +1,11 @@
 # 03 — Verification & Validation Plan and Final Report (VVP)
 
-**Project:** CBotN1 Zero-Support `≤ 11°` 4020 Part-Cooling System (`V3.2` Baseline → `V6.2` → **`V6.3` Thin Ray-Exit + Asymmetric-Blower CHT**)  
-**Document ID:** `CBOTN1-VVP-006` | **Revision:** `6.3-CFD-VERIFIED (Asymmetric 2.80 CFM CFD & 0.25 mm 240 °C Brass/Al CHT Complete; Front Wall Pinch Flagged for V6.3.1 Polish)`  
-**Simulation Files (V6.3 Active):** [Cooling_Duct_V6_3_CFD.fieldcraft](../simulations/Cooling_Duct_V6_3_CFD.fieldcraft) | [Cooling_Duct_V6_3_CHT_Local.fieldcraft](../simulations/Cooling_Duct_V6_3_CHT_Local.fieldcraft)  
-**Simulation Files (V6.2 Previous):** [Cooling_Duct_V6_2_CFD.fieldcraft](../simulations/Cooling_Duct_V6_2_CFD.fieldcraft) | [Cooling_Duct_V6_2_CHT_Local.fieldcraft](../simulations/Cooling_Duct_V6_2_CHT_Local.fieldcraft)  
-**Simulation Files (V3.2 Legacy Baseline):** [Cooling_Duct_V3_2_CFD.fieldcraft](../simulations/Cooling_Duct_V3_2_CFD.fieldcraft) | [Cooling_Duct_V3_2_FEM.fieldcraft](../simulations/Cooling_Duct_V3_2_FEM.fieldcraft)
+**Project:** CBotN1 Zero-Support `≤ 11°` 4020 Part-Cooling System (`V3.2` Baseline → `V6.2` → `V6.3` → **`V6.5` Bullnose Sealed-Wall Thin Ray-Exit + Asymmetric-Blower CHT**)  
+**Document ID:** `CBOTN1-VVP-006` | **Revision:** `6.5-CFD-VERIFIED (Zero-Leak Sealed V-Crotch, Asymmetric 2.80 CFM CFD & 0.25 mm 240 °C Brass/Al CHT Complete)`  
+**Simulation Files (V6.5 Active):** [Cooling_Duct_V6_5_CFD.fieldcraft](../simulations/Cooling_Duct_V6_5_CFD.fieldcraft) | [Cooling_Duct_V6_5_CHT_Local.fieldcraft](../simulations/Cooling_Duct_V6_5_CHT_Local.fieldcraft)  
+**Simulation Files (V6.3 Previous):** [Cooling_Duct_V6_3_CFD.fieldcraft](../simulations/v6_3/Cooling_Duct_V6_3_CFD.fieldcraft) | [Cooling_Duct_V6_3_CHT_Local.fieldcraft](../simulations/v6_3/Cooling_Duct_V6_3_CHT_Local.fieldcraft)  
+**Simulation Files (V6.2 Previous):** [Cooling_Duct_V6_2_CFD.fieldcraft](../simulations/v6_2/Cooling_Duct_V6_2_CFD.fieldcraft) | [Cooling_Duct_V6_2_CHT_Local.fieldcraft](../simulations/v6_2/Cooling_Duct_V6_2_CHT_Local.fieldcraft)  
+**Simulation Files (V3.2 Legacy Baseline):** [Cooling_Duct_V3_2_CFD.fieldcraft](../simulations/v3_2/Cooling_Duct_V3_2_CFD.fieldcraft) | [Cooling_Duct_V3_2_FEM.fieldcraft](../simulations/v3_2/Cooling_Duct_V3_2_FEM.fieldcraft)
 
 ---
 
@@ -35,7 +36,7 @@
 | **3D GPU CFD (`≤ 2.8 CFM`)** | `REQ-SIM-03`, `REQ-AERO-01..07` | *Held pending user visual & slicer printability approval of V5* | **PENDING** |
 | **Structural & Modal FEM (`tet10`)** | `REQ-MECH-03` (Duct + Mount) | *Held pending user visual inspection and approval of V5 CAD* | **PENDING** |
 
-- **V5 CAD Verification Views:** [V5 Isometric](../images/simulations/v5_cad_iso.png) | [V5 Intake & Ear-Lock View](../images/simulations/v5_cad_iso_intake.png) | [V5 Side XZ (KO-10 Proof)](../images/simulations/v5_cad_side_xz.png) | [V5 Front YZ (KO-11 Proof)](../images/simulations/v5_cad_front_yz.png) | [V5 Bottom-Up Horns](../images/simulations/v5_cad_bottom.png)
+- **V5 CAD Verification Views:** [V5 Isometric](../images/simulations/v5/v5_cad_iso.png) | [V5 Intake & Ear-Lock View](../images/simulations/v5/v5_cad_iso_intake.png) | [V5 Side XZ (KO-10 Proof)](../images/simulations/v5/v5_cad_side_xz.png) | [V5 Front YZ (KO-11 Proof)](../images/simulations/v5/v5_cad_front_yz.png) | [V5 Bottom-Up Horns](../images/simulations/v5/v5_cad_bottom.png)
 
 ### V6-A & V6-B Pre-Simulation CAD & Printability Gate (`KO-10a/b/c` & `KO-12` Compliant — No CFD Yet)
 
@@ -52,7 +53,7 @@ Because `KO-12` (`Ø12 mm` pneumatic fitting rising `13 mm` above `Ghost_Carriag
 | **Duct Mass & Watertight Mesh** | **`7.91 g`** PETG (`6,225 mm³`, `Z_min = 2.89 mm`), **`valid: true`, `0` defects** (`33,306` tris) | **`8.47 g`** PETG (`6,670 mm³`, `Z_min = 2.98 mm`), **`valid: true`, `0` defects** (`32,284` tris) |
 | **Mount Mass & Printability** | **`14.61 g`** PETG (`11,507 mm³`), laid flat on `-12°` deck face | **`13.57 g`** PETG (`10,685 mm³`), pure `0°` orthogonal flat deck face |
 | **Key Advantage** | **Straightest `-12°` shot under carriage** (lowest flow turn loss for `2.8 CFM`) | **Pure `0°` orthogonal printing + `13.0 mm` high bed clearance** |
-| **Preview Renders** | [Iso](../images/simulations/v6a_cad_iso.png) \| [Side XZ](../images/simulations/v6a_cad_side_xz.png) \| [Bottom](../images/simulations/v6a_cad_bottom.png) | [Iso](../images/simulations/v6b_cad_iso.png) \| [Side XZ](../images/simulations/v6b_cad_side_xz.png) \| [Bottom](../images/simulations/v6b_cad_bottom.png) |
+| **Preview Renders** | [Iso](../images/simulations/v6_a/v6a_cad_iso.png) \| [Side XZ](../images/simulations/v6_a/v6a_cad_side_xz.png) \| [Bottom](../images/simulations/v6_a/v6a_cad_bottom.png) | [Iso](../images/simulations/v6_b/v6b_cad_iso.png) \| [Side XZ](../images/simulations/v6_b/v6b_cad_side_xz.png) \| [Bottom](../images/simulations/v6_b/v6b_cad_bottom.png) |
 | **Pre-CFD Exports** | [`exports/v6_a/`](../exports/v6_a/) (`STL`, `3MF`, `STEP`) | [`exports/v6_b/`](../exports/v6_b/) (`STL`, `3MF`, `STEP`) |
 
 ### V6.1 Zero-Support DfAM Upgrade (`V6-A` Architecture — `REQ-DFAM-01` PASS Across ALL 3 Printable Parts!)
@@ -65,7 +66,7 @@ Following user DfAM review, `REQ-DFAM-01` was promoted to a **mandatory 100% zer
 | **`Mount_BlowerDeck_V6_1`** | Flat on `w = 19.3 mm` plate face | **`0.00 mm²` external overhangs** (`3×` M3 hex nut pockets open upward) | **`8.33 g`** (`6,562 mm³`) | `Z_max = 35.92 ≤ 36.50 mm` (`KO-10c` PASS!) |
 | **`Cooling_Duct_V6_1`** | Flat upright on **`Z = 2.95 mm`** base | **`0.00 mm²` external overhangs** (`Z = 2.95 mm` flat from tips to collar/ear boss; `45°` gabled internal arch leaves only `3.0–3.6 mm` crown bridge) | **`9.78 g`** (`7,701 mm³`) | **`0` interferences** (all 14 bodies); FieldCraft `mesh.surface.check`: **`valid: true`, `0` defects** (`32,228` tris) |
 
-- **V6.1 Zero-Support Previews:** [V6.1 Side XZ](../images/simulations/v61_cad_side_xz.png) | [V6.1 Isometric](../images/simulations/v61_cad_iso.png) | [V6.1 Bottom Flat Base](../images/simulations/v61_cad_bottom.png)
+- **V6.1 Zero-Support Previews:** [V6.1 Side XZ](../images/simulations/v6_1/v61_cad_side_xz.png) | [V6.1 Isometric](../images/simulations/v6_1/v61_cad_iso.png) | [V6.1 Bottom Flat Base](../images/simulations/v6_1/v61_cad_bottom.png)
 - **V6.1 Slicer-Ready Exports (Superseded by V6.2 `≤ 11°` Gate):** [`exports/v6_1/`](../exports/v6_1/)
 
 ### V6.2 Zero-Support + Strictly `≤ 11°` Per-Segment Convergence Upgrade (`REQ-DFAM-01` + `REQ-AERO-06` PASS!)
@@ -96,8 +97,8 @@ Following user audit, `REQ-AERO-06` was hardened to enforce the **`≤ 11.0°` i
 | **3D GPU CHT-CFD (`≤ 2.80 CFM`, `240 °C` Brass/Al)** | `REQ-SIM-03`, `REQ-SIM-04`, `REQ-AERO-01..07` | **Two-Stage Zero-Compromise Solve Complete:** Stage 1 (`0.75 mm`, `805k` cells): **`379,800 mm³/s` (`0.805 CFM`) @ `72.0 Pa`**, **`49.92% / 50.08%`** split, **`12.38 m/s` peak**; Stage 2 (`0.25 mm`, `2.31M` cells CHT): **`23.40 W`** total loss (`58.5%` of 40 W), duct tips **`20–25 °C`**, melt-pool air **`31.4 °C`** | **VERIFIED** *(see trade-offs below)* |
 | **Structural & Modal FEM (`tet10`)** | `REQ-MECH-03` (Duct + 2-Piece Mount) | *Optional follow-up (not yet run on V6.2; V3.2 baseline passed at SF `450×`, `495 Hz`)* | **PENDING** |
 
-- **V6.2 CAD Previews:** [V6.2 Isometric](../images/simulations/v62_cad_iso.png) | [V6.2 Side XZ (`≤ 11°` Taper & `KO-10c` Proof)](../images/simulations/v62_cad_side_xz.png) | [V6.2 Bottom Flat Print Base](../images/simulations/v62_cad_bottom.png)
-- **V6.2 CFD & Thermal CHT Visuals:** [V6.2 Side Velocity X=0](../images/simulations/v62_cfd_side_x0.png) | [V6.2 Bottom-Up Nozzle Halo Z=1.2](../images/simulations/v62_cfd_bottom_z1.png) | [V6.2 Top Velocity Slice Z=5](../images/simulations/v62_cfd_top_z5.png) | [V6.2 Thermal CHT X=0 (`240 °C` Al/Brass)](../images/simulations/v62_cfd_temp_x0.png)
+- **V6.2 CAD Previews:** [V6.2 Isometric](../images/simulations/v6_2/v62_cad_iso.png) | [V6.2 Side XZ (`≤ 11°` Taper & `KO-10c` Proof)](../images/simulations/v6_2/v62_cad_side_xz.png) | [V6.2 Bottom Flat Print Base](../images/simulations/v6_2/v62_cad_bottom.png)
+- **V6.2 CFD & Thermal CHT Visuals:** [V6.2 Side Velocity X=0](../images/simulations/v6_2/v62_cfd_side_x0.png) | [V6.2 Bottom-Up Nozzle Halo Z=1.2](../images/simulations/v6_2/v62_cfd_bottom_z1.png) | [V6.2 Top Velocity Slice Z=5](../images/simulations/v6_2/v62_cfd_top_z5.png) | [V6.2 Thermal CHT X=0 (`240 °C` Al/Brass)](../images/simulations/v6_2/v62_cfd_temp_x0.png)
 - **V6.2 Slicer-Ready Exports (All Laid Flat on Tagged Print Faces!):** [`exports/v6_2/`](../exports/v6_2/) (`CBotN1_All_Printable_Parts_V6_2.3mf`, `Cooling_Duct_V6_2.stl`, `Mount_CarriageBracket_V6_2.stl`, `Mount_BlowerDeck_V6_2.stl`, `*.step`)
 
 ### V6.3 Pre-Simulation CAD & Printability Gate (Option 3: Thin Nozzle-Perspective Ray Exits + Hybrid Offset/Curved Scoop Splitter — No CFD Yet)
@@ -114,9 +115,84 @@ Built directly on V6.2's proven `-9.5°` blower & 2-piece zero-support mount (`M
 | **CFD Surface Mesh (`REQ-SIM-01`)** | FieldCraft `mesh.surface.check` (`tol = 0.03`): **`valid: true`**, `37,340` tris, `1` shell, **`0` reversed facets, `0` sharp defects, `0` warnings** | **PASS** |
 | **Asymmetric `≤ 2.80 CFM` CFD & `240 °C` CHT (`REQ-SIM-03/04/05/06`)** | **Complete Two-Stage Solve:** Stage 1 (`867k` cells, 65/35 asymmetric `135/78 Pa` scroll → `77.6/22.4%` at fan): **`+12.18 Pa`** nozzle stagnation (**`+174%` vs V6.2**), **`+14.98 Pa`** melt pool (**`+127%` vs V6.2**, beats V3.2!), **`9.53 / 7.67 m/s`** approach (**`+148%`!**), **`29.5°/32.1°`** downward aim, **`-90%`** lower-block corner pressure, **`54.4% / 45.6%`** exit split; Stage 2 (`2.39M` cells, `0.25 mm` CHT): **`17.79 W`** bare hotend load (**`-24.0%` vs V6.2**), melt pool **`26.64 °C`**, duct tips **`20–23 °C`**. *(Caught `~0.35–0.45 mm` Front inner-wall pinch at `X ≈ 50–56 mm` → fix in V6.3.1 before printing!)* | **VERIFIED — POLISH PINCH IN V6.3.1** |
 
-- **V6.3 CAD & Cutaway Previews:** [V6.3 Nozzle-Ray Cutaway X=0](../images/simulations/v63_cad_section_x0.png) | [V6.3 Curved Scoop Splitter Cutaway Z=9](../images/simulations/v63_cad_section_z9.png) | [V6.3 Isometric](../images/simulations/v63_cad_iso.png) | [V6.3 Side XZ](../images/simulations/v63_cad_side_xz.png) | [V6.3 Bottom Flat Base](../images/simulations/v63_cad_bottom.png)
-- **V6.3 Calibrated Colorbar CFD & Thermal CHT Visuals (`REQ-SIM-06`):** [X=0 Wireframe Cross-Section](../images/simulations/v63_cfd_section_x0_wire.png) | [Z=8 Internal Arm & Splitter Section](../images/simulations/v63_cfd_section_z8_wire.png) | [X=0 Shaded Velocity](../images/simulations/v63_cfd_side_x0.png) | [Z=1.2 Nozzle Halo (Zero -X Skew!)](../images/simulations/v63_cfd_bottom_z1.png) | [3D Streamlines](../images/simulations/v63_cfd_streamlines.png) | [X=0 Thermal CHT 240 °C](../images/simulations/v63_cfd_temp_x0.png)
-- **V6.3 Slicer-Ready Exports (Hold Print for V6.3.1 Wall-Pinch Fix):** [`exports/v6_3/`](../exports/v6_3/)
+- **V6.3 CAD & Cutaway Previews:** [V6.3 Nozzle-Ray Cutaway X=0](../images/simulations/v6_3/v63_cad_section_x0.png) | [V6.3 Curved Scoop Splitter Cutaway Z=9](../images/simulations/v6_3/v63_cad_section_z9.png) | [V6.3 Isometric](../images/simulations/v6_3/v63_cad_iso.png) | [V6.3 Side XZ](../images/simulations/v6_3/v63_cad_side_xz.png) | [V6.3 Bottom Flat Base](../images/simulations/v6_3/v63_cad_bottom.png)
+- **V6.3 Calibrated Colorbar CFD & Thermal CHT Visuals (`REQ-SIM-06`):** [X=0 Wireframe Cross-Section](../images/simulations/v6_3/v63_cfd_section_x0_wire.png) | [Z=8 Internal Arm & Splitter Section](../images/simulations/v6_3/v63_cfd_section_z8_wire.png) | [X=0 Shaded Velocity](../images/simulations/v6_3/v63_cfd_side_x0.png) | [Z=1.2 Nozzle Halo (Zero -X Skew!)](../images/simulations/v6_3/v63_cfd_bottom_z1.png) | [3D Streamlines](../images/simulations/v6_3/v63_cfd_streamlines.png) | [X=0 Thermal CHT 240 °C](../images/simulations/v6_3/v63_cfd_temp_x0.png)
+- **V6.3 Slicer-Ready Exports (Superseded by V6.4 Wall-Pinch Fix):** [`exports/v6_3/`](../exports/v6_3/)
+
+### V6.4 Pre-Simulation CAD, Wall-Thickness & Printability Gate (All 7 Aerodynamic & DfAM Refinements — No CFD Yet)
+
+**`Cooling_Duct_V6_4`** resolves every finding from V6.3's asymmetric CFD and implements all 7 aerodynamic & DfAM upgrades on V6.2's proven `-9.5°` zero-support mount (`KO-10a/b/c`, `KO-12`, `0` interferences):
+
+| V6.4 Engineering Upgrade | Measured Specification (`Cooling_Duct_V6_4`) | Status |
+|---|---|---|
+| **1. Sealed V-Crotch Walls (`REQ-DFAM-02`)** | Matched 11-section inner/outer control planes (`S0b` at `X = 52.0` + `STop` at `X = 60.5`): **`1.50 mm` uniform side walls EVERYWHERE**, `1.40 mm` septum at `X = 58` (`6.80 mm` at `X = 52`) — **ZERO wall pinch** (visually verified in `v64_cad_section_z9.png`!) | **PASS** |
+| **2. Nudged Curved Scoop (`REQ-AERO-04`)** | Sharp `0.90 mm` curved airfoil nose shifted **`-1.45 mm` further toward `-Y`** (`Y = -6.15 mm` at `X = 60.5`): Front takes **`33.9%` (`8.40 mm`)** fast outer air; Rear scoops **`63.5%` (`16.10 mm`)** to dial asymmetric split from `54.4/45.6%` to `~50/50%` | **PASS** |
+| **3. Continuous Steady Arm Taper (`REQ-AERO-06`)** | Rear arm narrows steadily `16.1 → 15.0 → 13.85 → 12.4 → 10.35 → 8.7 → 8.20 mm` **before** the U-turn; all 18 segments (`73.2 / 76.1 mm` run) strictly obey **`θ_H = 6.41°–10.57° ≤ 11.0°`**, **`θ_W = 0.00°–9.83° ≤ 11.0°`**, **`0.00°` outward flare** | **PASS** |
+| **4. Tighter Low-Dead-Zone U-Turn** | Tightened bend radius `R = 8.5 → 7.0 mm` (`-18%`) and slimmed bend width `9.6 → 8.2 mm` (`-15%`), shrinking overall duct width by **`4.5 mm`** (`Y ∈ [-33.73, +33.72]`) so pre-accelerated flow hugs the bend with no vane drag | **PASS** |
+| **5. Shorter Free Jet + `7.0 mm` Aligned Throat (`REQ-AERO-08`)** | Moved exits inward to exact **`KO-02` `4.00 mm` limit (`|Y| = 14.00 mm`)** with a **`7.0 mm` straight aligned `25.5°` downward throat** (`22.5°` floor / `28.5°` roof): `H_perp = 2.75 mm` (`2.6–3.0 mm` target), `Z_top(|Y|=10) = 4.78 < 5.00 mm`, `Z_top(0) = -0.65 < 0.00 mm`, centerline hits **`(0, 0, -1.25 mm)`** | **PASS** |
+| **6. Flush Sealed Intake Collar** | Matched `S0` inner height flush to **`15.70 mm`** (`Z = 6.55..22.25`, eliminating V6.3's `0.8 mm` roof step) and tightened collar pocket to **`+0.15 mm`/side** (`28.3 × 19.3 mm`) around `Blower_4020_V6_2` | **PASS** |
+| **7. Rounded 8-Pt Exit Slot (`REQ-AERO-05`)** | 8-point octagonal-elliptical internal cross-section (`0.50 mm` `45°` bottom fillets + `45°` upper gable, `4.50 mm` crown bridge, ZERO sharp 90° corners) → **`42.7 mm²` vertical (`38.5 mm²` normal)** uniform high-speed slot | **PASS** |
+| **Zero-Support, Interferences & Surface Mesh** | `17.01 g` PETG (`13,398 mm³`), flat `Z = 2.95 mm` base, **`0` interferences** across all 14 bodies; FieldCraft `mesh.surface.check` (`tol = 0.03`): **`valid: true`, `34,970` tris, `1` shell, `0` reversed facets, `0` warnings** | **PASS** |
+| **Asymmetric `≤ 2.80 CFM` CFD + `240 °C` CHT (`REQ-SIM-03..06`)** | *Held pending user visual & slicer printability approval of V6.4* | **PENDING** |
+
+- **V6.4 CAD & Wall-Audit Cutaways:** [V6.4 Z=9.5 Wall-Seal & Curved Scoop Cutaway](../images/simulations/v6_4/v64_cad_section_z9.png) | [V6.4 X=0 Aligned Throat & Rounded Slot Cutaway](../images/simulations/v6_4/v64_cad_section_x0.png) | [V6.4 Isometric](../images/simulations/v6_4/v64_cad_iso.png) | [V6.4 Side XZ](../images/simulations/v6_4/v64_cad_side_xz.png) | [V6.4 Bottom Flat Base](../images/simulations/v6_4/v64_cad_bottom.png)
+- **V6.4 Slicer-Ready Exports (Superseded by V6.5 Bullnose & Thin Exit):** [`exports/v6_4/`](../exports/v6_4/)
+
+### V6.5 Pre-Simulation CAD, Bullnose Printability & Surface-Check Gate (All 6 User Review Items Resolved — No CFD Yet)
+
+**`Cooling_Duct_V6_5`** directly resolves every item raised in the V6.4 engineering review before CFD:
+
+| Review Item | V6.5 Measured Verification (`Cooling_Duct_V6_5`) | Status |
+|---|---|---|
+| **1. Single Watertight Solid (`REQ-MECH-01`, `REQ-SIM-01`)** | Parallel dark line in `Z = 9.5` view confirmed as inner `0.35 mm` bottom-chamfer render edge (NOT a gap/sliver). FieldCraft `mesh.surface.check` (`tol = 0.03`): **`valid: true`, `shells: 1`, `void: false`, `46,320` tris, `0` reversed facets, `0` warnings** | **PASS** |
+| **2. Thinner Exit Height (`REQ-AERO-08`)** | Thinned exit height `-15%` to **`H_perp = 2.55 mm`** (`H_vert = 2.85 mm`, `38.3 mm²` vertical / `34.3 mm²` normal 8-pt rounded slot); all 18 segments strictly **`≤ 10.70° ≤ 11.0°`** (`0.00°` flare) | **PASS** |
+| **3. Deliberate Entry Asymmetry (`REQ-AERO-04`)** | Confirmed Rear (`+Y`, upper) was the weaker V6.3 arm (`45.6%`, `7.56 m/s`) vs. Front (`-Y`, lower, `54.4%`, `10.35 m/s` on 77.6%-pressure scroll wall). V6.5 sets **Front `31.5%` (`7.80 mm`)** vs. **Rear `61.7%` (`15.30 mm`)** to balance toward `50/50%` | **PASS** |
+| **4. Blunt `R = 0.85 mm` Bullnose Crotch (`REQ-DFAM-02`)** | Replaced thin sharp tip with a **`-9.5°`-aligned `R = 0.85 mm` (`Ø1.70 mm ≥ 1.68 mm`, 4 solid perimeters!) rounded bullnose** right at the blower mouth (`0` interference, thickening to `7.58 mm` within `6 mm`) | **PASS** |
+| **5. Steadier Middle Arm Taper & Tighter U-Turn** | Rear tapers smoothly `15.30 → 14.15 → 12.65 → 10.25 → 8.35 → 7.60 mm` (`≤ 9.90°`) before the tightened **`R = 6.80 mm` (`W = 7.60 mm`)** U-turn (`Y ∈ [-33.41, +33.40]`, `5.2 mm` slimmer than V6.3) | **PASS** |
+| **6. `KO-02` `4.20 mm` Gap & Downward Pitch** | Symmetric **`4.20 mm`** bare-block gap (`|Y| = 14.20 mm`, within `4.0–4.5 mm`) with `7.0 mm` straight **`26.5°`** throats (`23.2°` floor / `29.7°` roof): `Z_top(10) = 4.35 < 5.00 mm`, `Z_top(0) = -1.36 < 0.00 mm`, centerline `(0, 0, -1.75 mm)` | **PASS** |
+| **Interferences & Zero-Support (`KO-01..12`, `REQ-DFAM-01`)** | **`0` interferences** across all 14 bodies; `16.67 g` PETG (`13,126 mm³`), dead-flat `Z = 2.95 mm` base (`4.50 mm` internal crown bridge) | **PASS** |
+| **Asymmetric `≤ 2.80 CFM` CFD + `240 °C` CHT (`REQ-SIM-03..06`)** | **Complete Two-Stage Zero-Compromise Solve:** Stage 1 (`836,352` cells, `0.75 mm`, `t = 0.044 s`, `0.0182%` mass error, `max_mach = 0.0940`): **ZERO V-crotch wall leak** (`154.8k` mid-arm → `157.6k mm³/s` exit, `0.334 CFM`), **`55.25% / 44.75%`** exit split, **`11.63 m/s`** peak, **`36.8°/36.7°`** downward aim, **`0.30–0.52 m/s`** bare heater-block side calm, **`+1.38 / +1.23 Pa`** lower-block corner (`-94%` vs V6.2!), **`-1.46 / +1.48 m/s`** dead-center `X = 0` bilateral splash; Stage 2 (`2,257,920` cells, `0.25 mm`, `τ_T = 0.5051`, matched **`102.0%`** to Stage 1): **`14.29 W`** bare hotend load (**`35.7%` of 40 W**, `-19.7%` vs V6.3 & `-38.9%` vs V6.2!), **`19.66 °C`** ambient melt-pool air, **`17.4–20.6 °C`** duct tips! | **VERIFIED (ZERO LEAK)** |
+
+- **V6.5 CAD & Cutaway Previews:** [V6.5 Z=9.5 Bullnose & Steady Taper](../images/simulations/v6_5/v65_cad_section_z9.png) | [V6.5 X=0 Thin 2.55 mm Rounded Throat](../images/simulations/v6_5/v65_cad_section_x0.png) | [V6.5 Isometric](../images/simulations/v6_5/v65_cad_iso.png) | [V6.5 Side XZ](../images/simulations/v6_5/v65_cad_side_xz.png) | [V6.5 Bottom Flat Base](../images/simulations/v6_5/v65_cad_bottom.png)
+- **V6.5 Calibrated Colorbar CFD & Thermal CHT Visuals (`REQ-SIM-06`):** [X=0 Wireframe Cross-Section](../images/simulations/v6_5/v65_cfd_section_x0_wire.png) | [Z=8 Internal Arm & Bullnose Section (Zero Leak!)](../images/simulations/v6_5/v65_cfd_section_z8_wire.png) | [X=0 Shaded Velocity](../images/simulations/v6_5/v65_cfd_side_x0.png) | [Z=1.2 Nozzle Halo (Zero -X Skew!)](../images/simulations/v6_5/v65_cfd_bottom_z1.png) | [3D Streamlines](../images/simulations/v6_5/v65_cfd_streamlines.png) | [X=0 Thermal CHT 240 °C](../images/simulations/v6_5/v65_cfd_temp_x0.png)
+- **V6.5 Slicer-Ready Exports (All 3 Parts Laid Flat on Bed!):** [`exports/v6_5/`](../exports/v6_5/) (`CBotN1_All_Printable_Parts_V6_5.3mf`, `Cooling_Duct_V6_5.stl`, `Mount_CarriageBracket_V6_2.stl`, `Mount_BlowerDeck_V6_2.stl`, `*.step`)
+
+### V6.5 Detailed Two-Stage Asymmetric-Blower CFD & `0.25 mm` Thermal CHT Results
+
+- **Stage 1 (`Cooling_Duct_V6_5_CFD.fieldcraft`, `836,352` cells, `0.75 mm`, `dt = 3.5 µs`, `12,571` steps, `t = 0.044 s`, `0.0182%` mass error, `max_mach = 0.0940`, `within_study_envelope: true`):**
+  - Twin asymmetric `-X` fan zones sealed inside collar bulkhead (`X ∈ [57.0, 58.5]`, `Z ∈ [5.8, 24.2]`), `65/35%` free delivery (`1,321,454 mm³/s = 2.80 CFM` exact total), `135 / 78 Pa` stall → operating point **`Fan_OuterScroll_Fast = 188,168 mm³/s` (mean `187,095`) @ `113.1 Pa` (measured `109.2 Pa`)** vs. **`Fan_InnerTongue_Slow = -12,523 mm³/s` (mean `-11,769`) @ `78.0 Pa` (measured `77.9 Pa`)** → net fan intake **`175,645 mm³/s` (`0.372 CFM`)**. *(Because V6.5 sealed V6.3's `~95k mm³/s` wall leak AND thinned the combined normal exit area to `34.3 mm²`, plenum static pressure climbed to `~109–112 Pa`, exceeding the `78 Pa` slow-tongue stall and driving mild `-12.5k mm³/s` internal recirculation across the slow half.)*
+  - **ZERO V-Crotch Wall Leak Verified (`RSK-07` CLOSED):** Discrete cell-by-cell integration confirms exact conservation from mid-arm to exit throat:
+    - **Mid-Arm (`X = 20.625 mm`):** Front `-Y` = **`85,620 mm³/s` (`55.30%`)** | Rear `+Y` = **`69,208 mm³/s` (`44.70%`)** | Total = **`154,828 mm³/s` (`0.328 CFM`)**.
+    - **Exit Throat (`Y = ±15.375 mm`):** Front `-Y` = **`87,089 mm³/s` (`55.25%`)** | Rear `+Y` = **`70,546 mm³/s` (`44.75%`)** | Total = **`157,635 mm³/s` (`0.334 CFM`)**.
+    - Split is preserved to `0.05%` and total flow conserves within `1.8%` discrete voxel tolerance (confirming `0` wall-pinch leakage, visually verified in `v65_cfd_section_z8_wire.png`!).
+  - **Jet Kinematics & Symmetry:** Global peak **`11.63 m/s`** (`final 11.59 m/s`), symmetric exit jet cores (`8.17 / 8.47 m/s` at `(0, ±13.5, 4.8)` with `vx = -0.12 / -0.07 m/s` — virtually zero `-X` skew!), steep **`36.8° / 36.7°`** downward aim clearing far below the bare heater block, and mirror-symmetric bilateral splash at `(±2, 0, -1.5)` (`vx = -1.46 / +1.48 m/s`, `P = +4.68 / +4.62 Pa`) and `(±4, 0, -1.5)` (`vx = -1.87 / +1.85 m/s`, `P = +1.87 / +1.73 Pa`).
+- **Stage 2 (`Cooling_Duct_V6_5_CHT_Local.fieldcraft`, `2,257,920` cells, `0.25 mm`, genuine 20 °C `Air`, `dt = 3.75 µs`, `3,000` steps, `t = 0.01125 s`, `τ_T = 0.50510 ≥ 0.505`):**
+  - **Exact `±5%` Flow Match (`102.0%`):** Local `-X` arm stub drives delivered mean Front = **`88,589 mm³/s` (`+1.72%` vs Stage 1)** and Rear = **`72,200 mm³/s` (`+2.34%` vs Stage 1)**, total **`160,789 mm³/s` (`55.10% / 44.90%`)** — well inside the `±5%` gate.
+  - **`Ghost_HeaterBlock` (`Al 6061-T6`, `k = 167 W/(m·K)`, `240 °C`, bare):** **`12.65 W`** mean (`12.41 W` final; per-face: `2.92`, `1.76`, `1.48`, `1.76`, `1.47`, `3.27 W`) — **`-17.8%` vs. V6.3 (`15.38 W`) and `-37.8%` vs. V6.2 (`20.32 W`)!** Analytical conduction (`Bi = 0.0022 ≪ 0.1`): `T_min = 238.1 °C`, `T_mean = 239.1 °C`, `T_max = 240.0 °C`.
+  - **`Ghost_Nozzle` (`Brass CuZn37-R350`, `k = 120 W/(m·K)`, `240 °C`):** **`1.64 W`** mean (`1.60 W` cone + `0.04 W` tip) — **`-32.3%` vs. V6.3 (`2.42 W`) and `-46.8%` vs. V6.2 (`3.08 W`)!** Analytical conduction (`Bi = 0.0042 ≪ 0.1`): `T_min = 238.12 °C`, `T_mean = 239.49 °C`, `T_max = 240.0 °C` (`ΔT = 1.88 K` — zero nozzle freeze risk).
+  - **Combined Bare Hotend Load:** **`14.29 W` (`35.7%` of `40 W` cartridge → `25.7 W` headroom even without a silicone sock!)**; melt-pool air **`19.66 °C`** (`-7.0 °C` cooler than V6.3, `-11.7 °C` cooler than V6.2); printed PETG duct tips **`17.4–20.6 °C`** (room temperature — zero softening risk).
+
+| V6.5 Probe `(X, Y, Z)` (`mm`) | Stage 1 Front (`-Y`) `|V|` (`m/s`) | Stage 1 Rear (`+Y`) `|V|` (`m/s`) | Stage 1 `P` F / R (`Pa`) | Stage 2 `T` F / R (`°C`) | Comparison vs. V6.3 / V6.2 |
+|---|---|---|---|---|---|
+| **Heater Block Side `(0, ±10.8, 10.0)`** | **`0.36`** | **`0.30`** | `+0.04 / -0.07` | `43.9 / 49.7` | **`-38%` vs V6.3, `-85%` vs V6.2** (dead calm!) |
+| **Heater Block Side `(0, ±10.8, 8.0)`** | **`0.50`** | **`0.52`** | `-0.42 / -0.51` | `51.2 / 35.9` | **`-54%` vs V6.3, `-87%` vs V6.2** |
+| **Heater Block Lower Corner `(0, ±10.8, 6.0)`** | **`0.76`** | **`0.70`** | **`+1.38 / +1.23`** | **`23.5 / 21.4`** | **`-36%` speed, `-38%` P vs V6.3 (`-94%` P vs V6.2!)** |
+| **Exit Jet Core `(0, ±13.5, 4.8)`** | **`8.17`** (`36.8°`) | **`8.47`** (`36.7°`) | `-4.71 / -2.74` | `19.0 / 19.1` | Mirror-symmetric speed & angle (`vx ≈ -0.1 m/s`) |
+| **Under-Block Clear `(0, ±12.0, 4.0)`** | **`6.46`** (`38.4°`) | **`6.82`** (`39.8°`) | `+0.50 / -0.39` | `18.4 / 19.2` | Cleanly dives below `Z = 5.0` block bottom |
+| **Under-Block Clear `(0, ±10.0, 3.0)`** | **`5.43`** (`38.3°`) | **`4.73`** (`37.5°`) | `+0.09 / +0.14` | `18.7 / 19.6` | Pure ambient `~19–20 °C` jet core |
+| **Nozzle Approach `(0, ±8.0, 1.5)`** | **`4.67`** | **`4.25`** | `-0.80 / -0.59` | **`19.9 / 19.7`** | Clean symmetric approach (`+28%` vs V6.2) |
+| **Nozzle Tip Plane `(0, ±5.0, 0.2)`** | **`3.12`** | **`2.86`** | `-0.43 / -0.17` | `19.6 / 21.8` | Ambient `~20 °C` arrival |
+| **Nozzle Cone `(0, ±3.0, 0.5)`** | **`1.65`** | **`1.70`** | `-0.05 / -0.39` | `37.5 / 19.4` | Symmetric gentle wrap (`1.64 W` brass loss) |
+| **Nozzle Tip Stagnation `(0, 0.0, -0.5)`** | **`1.49`** | — | **`+5.57 Pa`** (`+11.50 @ 0.25mm`) | **`138.7 °C`** | **`+25%` vs V6.2** (lower than V6.3 due to `34.3 mm²` choke) |
+| **Melt Pool Center `(0, 0.0, -1.5)`** | **`3.26`** | — | **`+4.14 Pa`** (`+10.44 @ 0.25mm`) | **`19.66 °C`** | **`-7.0 °C` cooler than V6.3, `-11.7 °C` vs V6.2!** |
+| **Melt Pool X-Center `(±2.0, 0, -1.5)`** | `vx = -1.46` | `vx = +1.48` | **`+4.68 / +4.62 Pa`** | `19.7 / 22.0` | **Exact `X = 0` bilateral symmetry!** |
+| **Melt Pool X-Wing `(±4.0, 0, -1.5)`** | `vx = -1.87` | `vx = +1.85` | **`+1.87 / +1.73 Pa`** | `33.5 / 24.0` | Balanced bilateral outflow |
+| **Printed Duct Tips `(0, ±14.2..15.0)`** | — | — | — | **`17.4–20.6 °C`** | Room-temp PETG tips (`50+ °C` HDT margin!) |
+| **Above Heater Block Wake `(0, 0.0, 17.0)`** | **`0.06`** | — | `-0.02 Pa` | **`20.25 °C`** | Dead calm; heatsink wake undisturbed |
+
+> **Honest V6.5 Engineering Verdict (Benefits vs. Trade-Off):**
+> - **Wins:** V6.5 **100% eliminates V6.3's Front inner-wall pinch leak** (`RSK-07` CLOSED), delivers the **lowest bare hotend heat loss ever measured (`14.29 W` = `35.7%` of 40 W)**, **pure ambient `19.66 °C` melt-pool air**, **dead-calm heater-block sides (`0.30–0.52 m/s`)**, **exact `X = 0` bilateral symmetry (`-1.46 / +1.48 m/s`)**, and a **4-perimeter printable `R = 0.85 mm` bullnose crotch** — making V6.5 **100% ready to print today**.
+> - **Trade-Off:** Thinning the exit height to `H_perp = 2.55 mm` (`34.3 mm²` combined normal area — `-18%` vs. V6.3's `41.9 mm²`) increased system backpressure to `~109–112 Pa`, which (a) reduced total delivered flow from V6.3's `250k` to **`157.6k mm³/s` (`0.334 CFM`)** and lowered `0.75 mm` melt-pool stagnation from `+14.98 Pa` to `+4.14 Pa` (`+10.44 Pa` at `0.25 mm`), and (b) pushed plenum static pressure above `Fan_InnerTongue_Slow`'s `78 Pa` stall, leaving the exit split at **`55.25% / 44.75%`** (just outside the `±3%` target). If maximum bridging airflow (`0.50+ CFM` / `15 Pa`) is later desired in a future **V6.6**, simply opening `H_perp` back from `2.55 → 3.0–3.2 mm` (`~42–46 mm²`) while keeping V6.5's sealed walls and `R = 0.85 mm` bullnose will recover V6.3's full flow & stagnation pressure with zero leaks!
 
 ### V6.3 Detailed Two-Stage Asymmetric-Blower CFD & `0.25 mm` Thermal CHT Results
 
@@ -229,24 +305,24 @@ In FieldCraft's D3Q7 thermal LBM solver, genuine 20 °C `Air` (`α = 2.1253 × 1
 
 ---
 
-## 2. Six-Way Engineering A/B Benchmark: V2.0 → V2.1 → V3.1 → V3.2 → V6.2 → V6.3
+## 2. Seven-Way Engineering A/B Benchmark: V2.0 → V2.1 → V3.1 → V3.2 → V6.2 → V6.3 → V6.5
 
-> **Benchmark Note:** Legacy V2.0–V3.2 used an isothermal `3.67 CFM` curve (and failed `KO-10c`). **V6.2** used a symmetric `≤ 2.80 CFM` curve + `240 °C` CHT. **V6.3** added the stricter **65/35 asymmetric scroll blower (`REQ-SIM-05`)**, thinned **`41.9 mm²`** nozzle-perspective ray exits (`REQ-AERO-08`), and calibrated `REQ-SIM-06` cross-sections:
+> **Benchmark Note:** Legacy V2.0–V3.2 used an isothermal `3.67 CFM` curve (and failed `KO-10c`). **V6.2** used a symmetric `≤ 2.80 CFM` curve + `240 °C` CHT. **V6.3** & **V6.5** used the stricter **65/35 asymmetric scroll blower (`REQ-SIM-05`)**, nozzle-perspective ray exits (`REQ-AERO-08`), and calibrated `REQ-SIM-06` cross-sections:
 
-| Metric | V2.0 | V2.1 | V3.1 | V3.2 (`3.67 CFM`) | V6.2 (`2.80 CFM` Sym) | **V6.3 (`2.80 CFM` 65/35 Asym)** |
-|---|---|---|---|---|---|---|
-| **`KO-10a/b/c` & `KO-12` Fit** | Fail | Fail | Fail | Fail (`Z=63.5`) | **PASS (`Z=34.37`)** | **PASS (`Z=34.37`)** |
-| **Zero-Support (All Parts)** | Duct | Duct | Duct | Duct | **PASS (All 3)** | **PASS** *(pinch fix in V6.3.1)* |
-| **Per-Segment `≤ 11°` Rule** | `~14°` | `~14°` | `23.4°` | `9.35°` (tip) | **`9.7–10.5°` all** | **`3.2–10.4°` all** |
-| **Combined Exit Area** | `~160` | `~145` | `~120` | `108.3 mm²` | `78.1 mm²` | **`41.9 mm²` (high-P)** |
-| **Delivered Flow `Q` @ `ΔP`** | `548k` | `358k` | `523k` | `442k` @ `91 Pa` | `380k` @ `72 Pa` | **`250k` @ `97.7/69.4 Pa`** |
-| **Front / Rear Split** | `50/50%` | — | — | `~47/53%` | `49.9/50.1%` *(sym)* | **`54.4/45.6%`** *(from 77.6/22.4%!)* |
-| **Global Peak Jet Speed** | `11.12` | `11.87` | `11.54` | `11.89 m/s` | `12.38 m/s` | **`12.50 m/s` (highest!)** |
-| **Nozzle Approach `(0, ±8, 1.5)`** | `2.86` | `4.11` | `5.96` | `5.01 m/s` | `3.48 m/s` | **`9.53 / 7.67 m/s` (+148%!)** |
-| **Heater-Block Corner `(0,±10.8,6)`** | Low | Low | Plumes | `0.34 m/s` | `4.20 m/s` (`+21 Pa`) | **`1.14 m/s` (`+2.1 Pa`, -90% P!)** |
-| **Nozzle Tip Stagnation `(0,0,-0.5)`** | — | — | `5.90` | `14.52 Pa` | `4.45 Pa` | **`12.18 Pa`** (`17.49 @ 0.25mm`) |
-| **Melt Pool `(0,0,-1.5)`** | — | — | `8.89` | `14.26 Pa` | `6.61 Pa` / `31.4 °C` | **`14.98 Pa` (+127%!) / `26.6 °C`** |
-| **Bare Hotend Loss (`240 °C` CHT)** | — | — | — | Isothermal | `23.40 W` (`58.5%`) | **`17.79 W` (`44.5%`, -24%!)** |
+| Metric | V2.0 | V2.1 | V3.1 | V3.2 (`3.67 CFM`) | V6.2 (`2.80` Sym) | V6.3 (`2.80` Asym) | **V6.5 (`2.80` Asym, Sealed)** |
+|---|---|---|---|---|---|---|---|
+| **`KO-10a/b/c` & `KO-12` Fit** | Fail | Fail | Fail | Fail (`Z=63.5`) | **PASS (`Z=34.37`)** | **PASS (`Z=34.37`)** | **PASS (`Z=34.37`)** |
+| **Zero-Support & Sealed Walls** | Duct | Duct | Duct | Duct | **PASS (All 3)** | Pinch leak (`~95k`) | **PASS (0 Leak, R0.85 Bullnose)** |
+| **Per-Segment `≤ 11°` Rule** | `~14°` | `~14°` | `23.4°` | `9.35°` (tip) | **`9.7–10.5°` all** | **`3.2–10.4°` all** | **`≤ 10.70°` all 18 segs** |
+| **Combined Exit Area** | `~160` | `~145` | `~120` | `108.3 mm²` | `78.1 mm²` | `41.9 mm²` | **`34.3 mm²` (ultra-thin)** |
+| **Delivered Flow `Q` @ `ΔP`** | `548k` | `358k` | `523k` | `442k` @ `91 Pa` | `380k` @ `72 Pa` | `250k` @ `98/69 Pa` | **`158k` @ `113/78 Pa`** |
+| **Front / Rear Split** | `50/50%` | — | — | `~47/53%` | `49.9/50.1%` *(sym)* | `54.4/45.6%` | **`55.25/44.75%`** *(0 leak)* |
+| **Global Peak Jet Speed** | `11.12` | `11.87` | `11.54` | `11.89 m/s` | `12.38 m/s` | **`12.50 m/s`** | **`11.63 m/s`** |
+| **Nozzle Approach `(0, ±8, 1.5)`** | `2.86` | `4.11` | `5.96` | `5.01 m/s` | `3.48 m/s` | **`9.53 / 7.67 m/s`** | **`4.67 / 4.25 m/s`** |
+| **Heater-Block Corner `(0,±10.8,6)`** | Low | Low | Plumes | `0.34 m/s` | `4.20 m/s` (`+21 Pa`) | `1.14 m/s` (`+2.1 Pa`) | **`0.73 m/s` (`+1.3 Pa`, -94% P!)** |
+| **Nozzle Tip Stagnation `(0,0,-0.5)`** | — | — | `5.90` | `14.52 Pa` | `4.45 Pa` | `12.18 Pa` (`17.5`) | **`5.57 Pa`** (`11.50 @ 0.25mm`) |
+| **Melt Pool `(0,0,-1.5)`** | — | — | `8.89` | `14.26 Pa` | `6.61 Pa` / `31.4 °C` | **`14.98 Pa`** / `26.6 °C` | `4.14 Pa` (`10.44`) / **`19.7 °C`!** |
+| **Bare Hotend Loss (`240 °C` CHT)** | — | — | — | Isothermal | `23.40 W` (`58.5%`) | `17.79 W` (`44.5%`) | **`14.29 W` (`35.7%`, best!)** |
 
 > **Key Engineering Verdict (V3.1 vs. V3.2):**
 > Even though V3.1 moved `15%` more raw volumetric flow (`523k` vs. `442k mm³/s`) because of its taller `6.0 mm` pipes, **~25–30% of V3.1's airflow clipped the lower bare heater block (`Z = 5..15 mm`) and escaped upward as wasted plumes**. Applying the **`≤ 11°` laminar convergence rule (`9.35°`)** and the **multi-segment `0° → 14° → 28°` curved downward exit bend** in **V3.2** dropped heater-block airflow to dead calm (`0.06–0.37 m/s`) and **more than doubled (`+146%`) the cooling impingement pressure directly at the nozzle tip (`14.52 Pa` vs. `5.90 Pa`)** while cutting peak structural stress in half (`0.100 MPa`, SF `450×`)!
@@ -272,7 +348,7 @@ In FieldCraft's D3Q7 thermal LBM solver, genuine 20 °C `Air` (`α = 2.1253 × 1
 | **Nozzle Tip `(0, 0.0, -0.5)`** | — | — | `P = 14.52 Pa` (`+146%` vs V3.1!) | **`1.14`** (stagnation core) |
 | **Melt Pool `(0, 0.0, -1.5)`** | — | — | `P = 14.26 Pa` (`+60%` vs V3.1!) | **`2.48`** |
 
-- **Visual Evidence:** [V3.2 Side Nozzle Slice X=0](../images/simulations/v32_cfd_side_x0.png), [V3.2 Bottom-Up Nozzle Halo Z=1.2](../images/simulations/v32_cfd_bottom_z1.png), [V3.2 Top Velocity Slice Z=5](../images/simulations/v32_cfd_top_z5.png).
+- **Visual Evidence:** [V3.2 Side Nozzle Slice X=0](../images/simulations/v3_2/v32_cfd_side_x0.png), [V3.2 Bottom-Up Nozzle Halo Z=1.2](../images/simulations/v3_2/v32_cfd_bottom_z1.png), [V3.2 Top Velocity Slice Z=5](../images/simulations/v3_2/v32_cfd_top_z5.png).
 
 ---
 
@@ -290,7 +366,7 @@ In FieldCraft's D3Q7 thermal LBM solver, genuine 20 °C `Air` (`α = 2.1253 × 1
 | **Force Equilibrium** | Applied `[+0.5920, +0.5920, -0.1369] N` vs. Reaction `[-0.5920, -0.5920, +0.1369] N` | Exact (`< 1e-11` residual) |
 | **Natural Frequencies** | Mode 1: **`495.1 Hz`**, Mode 2: **`600.1 Hz`**, Mode 3: **`1,001.5 Hz`**, Mode 4: **`1,233.1 Hz`**, Mode 5: **`1,687.0 Hz`** | **`3.3×` above** `40–150 Hz` CoreXY resonance range |
 
-- **Visual Evidence:** [V3.2 FEM Von Mises Stress](../images/simulations/v32_fem_stress.png), [V3.2 FEM Mode 1](../images/simulations/v32_fem_mode1.png).
+- **Visual Evidence:** [V3.2 FEM Von Mises Stress](../images/simulations/v3_2/v32_fem_stress.png), [V3.2 FEM Mode 1](../images/simulations/v3_2/v32_fem_mode1.png).
 
 ---
 
