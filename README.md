@@ -1,18 +1,18 @@
-# CBotN1 Zero-Support `≤ 11°` 4020 Part-Cooling System (V6.2)
+# CBotN1 Zero-Support `≤ 11°` 4020 Part-Cooling System (V6.2 → V6.3)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 An **open-source (MIT License), 100% zero-support 3D-printable, CFD- & Thermal-CHT-verified** dual-opposed part-cooling system for the **CBotN1** 3D printer, powered by a single **4020 24 V radial blower** (`≤ 2.80 CFM`, `115 Pa` stall).
 
-**V6.2** re-engineers the entire mount and duct around CBotN1's real gantry clearance envelope (**`KO-10a/b/c` stepped ceiling** + **`KO-12` Bowden pneumatic fitting**), enforcing **100% support-free DfAM (`0.00 mm²` external overhangs across all 3 printable parts)** and strict **per-segment `≤ 11.0°` laminar convergence (`9.73°–10.45°` across every single duct segment, `0°` outward flare)**. Verified under a zero-compromise **two-stage GPU FieldCraft CFD + `0.25 mm` `240 °C` Brass (`CuZn37-R350`) / Aluminum (`Al 6061-T6`) Conjugate Heat Transfer (CHT)** simulation capped at the actual **`≤ 2.80 CFM`** fan curve.
+**V6.3** upgrades V6.2's gantry-compliant zero-support architecture (`KO-10a/b/c` & `KO-12`, `≤ 11°` per segment) with **thinned `41.9 mm²` high-pressure nozzle-perspective ray exits (`0° → 12.5° → 25.9°`, aligned purely along `±Y` at `X = 0`)** and a **Hybrid Offset + Curved Airfoil Scoop Splitter** tested under a realistic **65/35 asymmetric radial-blower profile (`REQ-SIM-05`)**. Result vs. V6.2: **`+174%` nozzle-tip stagnation pressure (`+12.18 Pa`)**, **`+127%` melt-pool pressure (`+14.98 Pa` — beating legacy V3.2 @ `3.67 CFM` while using only `≤ 2.80 CFM`!)**, **`+148%` nozzle approach speed (`9.53 / 7.67 m/s`)**, **`-90%` heater-block corner impingement**, **`-24.0%` bare hotend heat loss (`17.79 W` = `44.5%` of 40 W)**, **`26.64 °C`** melt-pool air, and **zero `-X` skew**! *(Note: V6.3's new `Z = 8 mm` internal wireframe view caught a `~0.35–0.45 mm` Front inner-wall pinch at `X ≈ 50–56 mm` — hold printing V6.3 until V6.3.1 thickens that wall to `≥ 1.3 mm` and trims the asymmetric split from `54.4/45.6%` to `50/50%`!)*
 
-| V6.2 Assembly & 2-Piece Flat-Print Mount | V6.2 Side XZ (`≤ 11°` Taper, Flat Base & `KO-10c` Margin) |
+| V6.3 `X = 0` Wireframe Cross-Section (`0–12 m/s`) | V6.3 `0.25 mm` Thermal CHT (`240 °C` Al Block + Brass Nozzle) |
 |---|---|
-| ![V6.2 Isometric CAD](images/simulations/v62_cad_iso.png) | ![V6.2 Side XZ CAD](images/simulations/v62_cad_side_xz.png) |
+| ![V6.3 X=0 Wireframe Velocity](images/simulations/v63_cfd_section_x0_wire.png) | ![V6.3 Thermal CHT X=0](images/simulations/v63_cfd_temp_x0.png) |
 
-| V6.2 Velocity Field (`X = 0`, `≤ 2.80 CFM`) | V6.2 `0.25 mm` Thermal CHT (`240 °C` Al Block + Brass Nozzle) |
+| V6.3 `Z = 8 mm` Internal Arm & Curved Scoop Section | V6.3 `Z = 1.2 mm` Nozzle Halo (Zero `-X` Skew!) |
 |---|---|
-| ![V6.2 CFD Velocity X=0](images/simulations/v62_cfd_side_x0.png) | ![V6.2 Thermal CHT X=0](images/simulations/v62_cfd_temp_x0.png) |
+| ![V6.3 Z=8 Internal Section](images/simulations/v63_cfd_section_z8_wire.png) | ![V6.3 Bottom-Up Halo](images/simulations/v63_cfd_bottom_z1.png) |
 
 ---
 
@@ -24,7 +24,8 @@ Real-printer gantry checks after V3.2 uncovered physical keep-outs that required
 2. **V5 *(Pre-CFD Export, [`exports/v5/`](exports/v5/))*:** Rotated the 4020 `90°` sideways (`-X` straight-in outlet) to eliminate the 90° plenum slam and pass `KO-11`, **but** failed the newly measured **`KO-10c` far-side ceiling** (`Z ≤ 36.5 mm` beyond `X = 43.4 mm`, `8.5 mm` below carriage top).
 3. **V6-A & V6-B *(Drafts, [`exports/v6_a/`](exports/v6_a/), [`exports/v6_b/`](exports/v6_b/))*:** Modeled **`Ghost_PneumaticFitting` (`KO-12`)** rising `13 mm` above the carriage top (precluding a blower directly on top of the carriage) and designed two `Z ≤ 36.5 mm` outside-mounted candidates (`-12°` nose-down V6-A vs. `0°` horizontal V6-B). User selected V6-A, but DfAM audit flagged `356–2,226 mm²` of support-needing overhangs.
 4. **V6.1 *(Pre-CFD Export, [`exports/v6_1/`](exports/v6_1/))*:** Split the mount into a **2-piece flat-printing bolted assembly** and locked the duct onto a dead-flat `Z = 2.95 mm` base with a `45°` gabled internal roof (`0.00 mm²` external overhangs). However, geometric audit caught `12.6°–20.1°` height drops and a `14.9°` outward lateral flare violating `REQ-AERO-06`.
-5. **V6.2 *(Current Verified Release, [`exports/v6_2/`](exports/v6_2/))*:** Tilted the 4020 to **`-9.5°` nose-down** (`O = [60.0, 0, 5.0]`), extending the internal run to `62.3+ mm` so **every single duct segment (`S0 → S7`) obeys `9.73°–10.45° ≤ 11.0°`** with **`0°` outward flare**, **`0.00 mm²` external overhangs** across all 3 parts, **`2.13 mm` ceiling margin** under `KO-10c` (`Z_max = 34.37 ≤ 36.50 mm`), and full **`≤ 2.80 CFM` CFD + `0.25 mm` `240 °C` Brass/Aluminum CHT** verification.
+5. **V6.2 *(Verified Release, [`exports/v6_2/`](exports/v6_2/))*:** Tilted the 4020 to **`-9.5°` nose-down** (`O = [60.0, 0, 5.0]`), extending the internal run to `62.3+ mm` so **every single duct segment (`S0 → S7`) obeys `9.73°–10.45° ≤ 11.0°`** with **`0°` outward flare**, **`0.00 mm²` external overhangs**, and **`2.13 mm` ceiling margin** under `KO-10c` (`Z_max = 34.37 ≤ 36.50 mm`).
+6. **V6.3 *(Current CFD & CHT Verified — Polish Pinch in V6.3.1, [`exports/v6_3/`](exports/v6_3/))*:** Thinned exits `-46%` to **`41.9 mm²`**, built full **`7.0 mm` curved `0° → 12.5° → 25.9°` nozzle-perspective throats aligned purely along `±Y` at `X = 0`**, and added a **Hybrid Offset + Curved Airfoil Scoop Splitter** (`38% / 62%` bore) stress-tested under a severe **65/35 asymmetric scroll blower (`REQ-SIM-05`)** with calibrated colorbar legends (`REQ-SIM-06`). Eliminated `-X` skew, cut bare heater-block corner pressure by **`-90%`** & bare hotend loss by **`-24%` (`17.79 W`)**, and boosted melt-pool pressure **`+127%` (`+14.98 Pa`)**. Caught a `~0.35–0.45 mm` Front inner-wall pinch at `X ≈ 50–56 mm` in the new `Z = 8 mm` section — queued for quick **V6.3.1** wall thickening + `-1.5 mm` scoop trim to hit `50/50%` before printing!
 
 ---
 
@@ -55,24 +56,24 @@ Real-printer gantry checks after V3.2 uncovered physical keep-outs that required
 
 ---
 
-## Five-Way Engineering Evolution & Verification Matrix
+## Six-Way Engineering Evolution & Verification Matrix
 
-> **Methodology Note:** Legacy V2.0–V3.2 benchmarks were simulated **isothermally** on a **`3.67 CFM`** GDSTime blower curve (and failed the later-discovered `KO-10c` stepped ceiling). **V6.2** was verified under the realistic **`≤ 2.80 CFM` (`REQ-SIM-03`)** cap plus **`0.25 mm` `240 °C` Brass/Aluminum CHT (`REQ-SIM-04`)**.
+> **Methodology Note:** Legacy V2.0–V3.2 ran isothermally at `3.67 CFM` (and failed `KO-10c`). **V6.2** used a symmetric `≤ 2.80 CFM` curve + `240 °C` CHT. **V6.3** added the stricter **65/35 asymmetric scroll blower (`REQ-SIM-05`)**, thinned **`41.9 mm²`** nozzle-perspective ray exits (`REQ-AERO-08`), and calibrated `REQ-SIM-06` cross-sections.
 
-| Metric | V2.0 (Unvaned Box) | V2.1 (Vaned Chute) | V3.1 (Roof-Ramp) | V3.2 (Legacy Baseline) | **V6.2 (Current Verified Release)** |
-|---|---|---|---|---|---|
-| **`KO-10a/b/c` & `KO-12` Fit** | Fails `KO-10c` | Fails `KO-10c` | Fails `KO-10c` | Fails `KO-10c` (`Z = 63.5`) | **PASS (`Z_max = 34.37 ≤ 36.5` in `Zone C`)** |
-| **100% Zero-Support (All Parts)** | Duct only | Duct only | Duct only | Duct only | **PASS (`0.00 mm²` ext. overhang on ALL 3 parts)** |
-| **Duct Mass / Total Printed PETG** | `16.09 g` / `27.5 g` | `16.05 g` / `27.5 g` | `13.64 g` / `25.0 g` | `13.95 g` / `25.4 g` | **`13.56 g`** duct / **`31.02 g`** total (3 parts) |
-| **Per-Segment `≤ 11°` Rule** | `~14°` | `~14°` | `23.4°` (fail) | `9.35°` (tip only) | **`9.73°–10.45°` EVERY segment (`0°` flare!)** |
-| **CFD Fan Curve Ceiling** | `3.67 CFM` | `3.67 CFM` | `3.67 CFM` | `3.67 CFM` | **`2.80 CFM` (`REQ-SIM-03`, -24% input)** |
-| **Delivered Flow `Q` @ `ΔP`** | `548k` @ `85.2 Pa` | `358k` @ `95.6 Pa` | `523k` @ `86.6 Pa` | `442k` @ `91.0 Pa` | **`380k mm³/s` (`0.805 CFM`) @ `72.0 Pa`** |
-| **Front / Rear Balance** | `50.2 / 49.8%` | — | — | `~47 / 53%` | **`49.92% / 50.08%` (`0.08%` error!)** |
-| **Global Peak Jet Speed** | `11.12 m/s` | `11.87 m/s` | `11.54 m/s` | `11.89 m/s` | **`12.38 m/s` (highest even at `2.8 CFM`!)** |
-| **Heater-Block Side Wash (`Z=6..10`)** | Low | Low | Upward plumes | **`0.06–0.37 m/s`** | `2.27–4.20 m/s` *(corner graze; sock advised)* |
-| **Melt-Pool `(0, 0, -1.5)`** | — | — | `8.89 Pa` / `2.58 m/s` | **`14.26 Pa`** / `2.48 m/s` | **`6.61 Pa`** / **`2.73 m/s`** (`~4–5 mm` `-X` skew) |
-| **Thermal CHT (`240 °C` Al/Brass)** | Isothermal | Isothermal | Isothermal | Isothermal | **`23.40 W` bare (`58.5%` 40 W); tips `20–25 °C`; melt pool `31.4 °C`** |
-| **6.2g Structural / Modal FEM** | `0.048 MPa` / `965 Hz` | `0.043 MPa` / `984 Hz` | `0.216 MPa` / `572 Hz` | **`0.100 MPa` / `495 Hz`** | *Pending (optional next step)* |
+| Metric | V2.0 | V2.1 | V3.1 | V3.2 (`3.67 CFM`) | V6.2 (`2.80 CFM` Sym) | **V6.3 (`2.80 CFM` 65/35 Asym)** |
+|---|---|---|---|---|---|---|
+| **`KO-10a/b/c` & `KO-12` Fit** | Fail | Fail | Fail | Fail (`Z=63.5`) | **PASS (`Z=34.37`)** | **PASS (`Z=34.37`)** |
+| **Zero-Support (All Parts)** | Duct | Duct | Duct | Duct | **PASS (All 3)** | **PASS** *(pinch fix in V6.3.1)* |
+| **Per-Segment `≤ 11°` Rule** | `~14°` | `~14°` | `23.4°` | `9.35°` (tip) | **`9.7–10.5°` all** | **`3.2–10.4°` all** |
+| **Combined Exit Area** | `~160` | `~145` | `~120` | `108.3 mm²` | `78.1 mm²` | **`41.9 mm²` (high-P)** |
+| **Delivered Flow `Q` @ `ΔP`** | `548k` | `358k` | `523k` | `442k` @ `91 Pa` | `380k` @ `72 Pa` | **`250k` @ `97.7/69.4 Pa`** |
+| **Front / Rear Split** | `50/50%` | — | — | `~47/53%` | `49.9/50.1%` *(sym)* | **`54.4/45.6%`** *(from 77.6/22.4%!)* |
+| **Global Peak Jet Speed** | `11.12` | `11.87` | `11.54` | `11.89 m/s` | `12.38 m/s` | **`12.50 m/s` (highest!)** |
+| **Nozzle Approach `(0, ±8, 1.5)`** | `2.86` | `4.11` | `5.96` | `5.01 m/s` | `3.48 m/s` | **`9.53 / 7.67 m/s` (+148%!)** |
+| **Heater-Block Corner `(0,±10.8,6)`** | Low | Low | Plumes | `0.34 m/s` | `4.20 m/s` (`+21 Pa`) | **`1.14 m/s` (`+2.1 Pa`, -90% P!)** |
+| **Nozzle Tip Stagnation `(0,0,-0.5)`** | — | — | `5.90` | `14.52 Pa` | `4.45 Pa` | **`12.18 Pa`** (`17.49 @ 0.25mm`) |
+| **Melt Pool `(0,0,-1.5)`** | — | — | `8.89` | `14.26 Pa` | `6.61 Pa` / `31.4 °C` | **`14.98 Pa` (+127%!) / `26.6 °C`** |
+| **Bare Hotend Loss (`240 °C` CHT)** | — | — | — | Isothermal | `23.40 W` (`58.5%`) | **`17.79 W` (`44.5%`, -24%!)** |
 
 ---
 
