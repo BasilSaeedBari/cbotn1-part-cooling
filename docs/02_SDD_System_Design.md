@@ -1,7 +1,7 @@
 # 02 — System Design Document (SDD)
 
-**Project:** CBotN1 Smooth Constant-Area 4020 Part-Cooling System (`Cooling_Duct_V3_2`)  
-**Document ID:** `CBOTN1-SDD-003` | **Revision:** `3.2 (≤ 11° Laminar Convergence + 0°→14°→28° Curved Downward Nozzle Bend)`  
+**Project:** CBotN1 Smooth Constant-Area 4020 Part-Cooling System (`V3.2` Baseline → **`V6.2` Zero-Support + Strictly `≤ 11°` Edition**)  
+**Document ID:** `CBOTN1-SDD-006` | **Revision:** `6.2 (Zero-Support 2-Piece Bolted Mount + -9.5° Low-Slung 4020 + Per-Segment ≤ 11° Flat-Base Duct)`  
 **Master CAD File:** [Toolhead redesign.sc](../Toolhead%20redesign.sc)
 
 ---
@@ -55,3 +55,18 @@ V1, V2, and V3.1 features remain non-destructively suppressed inside `Toolhead r
 1. **Outer Solid (`new` / `join`):** `V32_ElbowOuter` → `V32_BlowerUCollar` → `V32_FrontPipeOuter` + `V32_RearPipeOuter` (`solid.sweep`, `16.4 × 7.50 mm`) → `V32_FrontTipOutA/B` + `V32_RearTipOutA/B` (`0°→14°→28°` tilted-plane lofts).
 2. **Inner Cavity Subtraction (`cut`):** `V32_ElbowCavityCut` → `V32_FrontPipeCut` + `V32_RearPipeCut` (`13.8 × 4.90 mm`) → `V32_FrontTipCutA/B/C` + `V32_RearTipCutA/B/C` (`C` extends `1.5 mm` past `28°` exit plane for razor-clean face cut).
 3. **Internal & Mechanical Features:** `V32_SplitterSeptum` (`1.20 mm` at `Y = -3.70 mm`) → `V32_Duct3rdEarTab` (`45°` bottom gusset + `Ø3.5 mm` bolt bore) → `V32_ScrollReliefCut` (`R = 20.35 mm`) → `body.print_face` on flat bottom `Z = 2.95 mm`, color `#ff6b35`.
+
+---
+
+## 5. V6.2 Architecture Redesign (`KO-10a/b/c`, `KO-12`, Zero-Support DfAM, & Per-Segment `≤ 11°`)
+
+Real-printer gantry measurements revealed three new hard mechanical boundaries not captured in V3.2:
+1. **3-Zone Stepped Ceiling (`KO-10a/b/c`):** `Zone A` (`X ∈ [-31, +31], Y ∈ [-11, +19]`) allows up to `+40 mm` above the carriage (`Z ≤ 85 mm`), `Zone B` (`X ∈ (+31, +43.4]`, `+12.4 mm` step-out) caps **`Z ≤ 50.0 mm`**, and `Zone C` (`X > +43.4 mm`) drops `8.5 mm` below the carriage top to **`Z ≤ 36.5 mm`** (ruling out V3.2's vertical `Z = 63.5 mm` blower and V5's `Z = 49.5 mm` sideways mount).
+2. **Bowden Pneumatic Fitting (`KO-12`):** `Ghost_PneumaticFitting` (`Ø12 mm`, `Z = 45..58 mm` + `Ø5 mm` PTFE stub `Z = 58..85 mm`) occupies the center of `Zone A`, ruling out placing a `40 × 40 × 19 mm` blower strictly inside `Zone A` without clipping `KO-11`.
+3. **Mandatory 100% Zero-Support Build (`REQ-DFAM-01`) & Per-Segment `≤ 11°` Rule (`REQ-AERO-06`):** Every printable part must have `0.00 mm²` external overhangs (`45°` check), and every single duct segment (`S0 → S7`) must converge at `≤ 11.0°` with zero outward flare.
+
+### 5.1 V6.2 Three-Part Zero-Support Printable System
+- **`Blower_4020_V6_2` (Rigid `-9.5°` Nose-Down Low-Slung Placement):** Origin `O = [60.0, 0.0, 5.0 mm]`, axis `d = [0.98629, 0, 0.16505]`, normal `n = [-0.16505, 0, 0.98629]` (`det = +1`). `Ø27 mm` intake faces straight down (`Z_min = 4.96 mm`), blowing nearly straight into the duct along `-X / -9.5°` with **no 90° plenum slam**.
+- **`Mount_CarriageBracket_V6_2` (`6.36 g` PETG, `17` faces):** Constant-extrusion bracket (`X ∈ [21.0, 42.87 ≤ 43.4]`, `Y ∈ [-10.6, +18.6]`, `Z ∈ [23.64, 49.2 ≤ 50.0]`) with `2×` carriage-top M3 holes and `2×` angled `-9.5°` lap-joint M3 holes. Prints flat on `-Y = -10.6 mm` (`0.00 mm²` external overhangs).
+- **`Mount_BlowerDeck_V6_2` (`11.10 g` PETG, `36` faces):** Pure flat `3.7 mm` plate (`w ∈ [19.3, 23.0]`, **`Z_max = 34.37 ≤ 36.50 mm` — `2.13 mm` margin under `KO-10c`!**) with `3×` top flush M3 hex nut pockets and `2×` lap-joint bolt holes matching `Mount_CarriageBracket_V6_2`. Prints flat on `w = 19.3` (`0.00 mm²` external overhangs).
+- **`Cooling_Duct_V6_2` (`13.56 g` PETG, `49` faces, `10,675 mm³`):** Continuous dead-flat **`Z = 2.950 mm`** print base from nozzle tips to blower collar and 3rd-ear M3 lock tab (`0.00 mm²` external overhangs). Uses a `45°`-gabled self-supporting internal arch (`3.1–4.1 mm` narrow crown bridge) and `62.3+ mm` smooth path (`S0 → S7`) keeping **every segment strictly `9.73°–10.45° ≤ 11.0°`** in height and `0.00°–2.17°` in width (`W_in = 11.10 mm` constant through `S3–S7`, `0.00°` outward flare), ending in a `29.5°` roof / `23.0°` floor downward exit (`4.29 mm` bare block air gap, `~78.1 mm²` exit area). All earlier revisions (`V1`–`V6.1`) remain non-destructively suppressed in `Toolhead redesign.sc`.
